@@ -2,15 +2,24 @@
 <html lang="fa" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#0a0e14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ردیاب بهداشت" />
   <title>ردیاب هوشمند کنکور ارشد وزارت بهداشت</title>
 
-  <!-- فونت وزیرمتن از گوگل فونت -->
+  <!-- فاوآیکون مستقیم مغز با تیک -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230c1926'/%3E%3Cstop offset='100%25' stop-color='%23102b30'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g1)'/%3E%3Cpath d='M61 31 C49 27,36 34,35 46 C27 49,24 59,29 68 C25 77,31 87,42 89 C46 96,56 98,61 93 Z' fill='none' stroke='url(%23g2)' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M47 45 C41 47,39 54,45 57 M40 67 C45 65,51 68,50 75 M46 81 C51 80,55 83,55 87' fill='none' stroke='url(%23g2)' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M67 31 C79 27,92 34,93 46 C101 49,104 59,99 68 C103 77,97 87,86 89 C82 96,72 98,67 93 Z' fill='none' stroke='url(%23g2)' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M81 45 C87 47,89 54,83 57 M88 67 C83 65,77 68,78 75' fill='none' stroke='url(%23g2)' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='92' cy='90' r='20' fill='%2310b981' stroke='%230c1926' stroke-width='5'/%3E%3Cpath d='M83 90.5 L89.5 97 L102 83.5' fill='none' stroke='%23061216' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="" />
+
+  <!-- فونت فارسی Vazirmatn با فالبک استاندارد -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,543 +27,305 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
-          },
-          colors: {
-            obsidian: {
-              950: '#06090e',
-              900: '#0d131d',
-              850: '#111927',
-              800: '#162032',
-            },
-          },
-        },
-      },
+            sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif']
+          }
+        }
+      }
     };
   </script>
 
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      background-color: #06090e;
+      font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* تم تیره (پیش‌فرض وزارت بهداشت) */
+    html.dark body {
+      background-color: #0a0e14;
       color: #e2e8f0;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    html.dark .surface-card {
+      background-color: #121823;
+      border: 1px solid #1e293b;
+    }
+    html.dark .surface-sub {
+      background-color: #0d131d;
+      border: 1px solid #1e293b;
     }
 
-    /* اسکرول‌بار سفارشی دارک */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #06090e;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-
-    /* افکت شیشه‌ای */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(13, 19, 29, 0.92), rgba(9, 14, 22, 0.96));
-      border: 1px solid rgba(30, 41, 59, 0.9);
-      box-shadow: 0 10px 35px -15px rgba(0, 0, 0, 0.75);
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .emerald-glow {
-      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
-    }
-
-    /* ==================== تم لایت پاستلی (سفید + سبز، صورتی، آبی و بنفش پاستلی) ==================== */
+    /* تم روشن پاستلی (پس‌زمینه سفید خالص + پاستلی ملایم) */
     html:not(.dark) body {
-      background-color: #ffffff !important;
-      color: #1e293b !important;
+      background-color: #ffffff;
+      color: #1f2937;
+    }
+    html:not(.dark) .surface-card {
+      background-color: #ffffff;
+      border: 1px solid #edf0f5;
+      box-shadow: 0 4px 18px rgba(126, 91, 239, 0.05);
+    }
+    html:not(.dark) .surface-sub {
+      background-color: #fafbfe;
+      border: 1px solid #edf0f5;
     }
 
-    html:not(.dark) ::-webkit-scrollbar-track {
-      background: #f8fafc;
-    }
-    html:not(.dark) ::-webkit-scrollbar-thumb {
-      background: #e9d5ff;
-    }
-    html:not(.dark) ::-webkit-scrollbar-thumb:hover {
-      background: #d8b4fe;
-    }
+    /* اسکرول‌بار تمیز */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    html.dark ::-webkit-scrollbar-thumb { background: #263348; border-radius: 999px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #dce2ee; border-radius: 999px; }
 
-    html:not(.dark) header {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      border-color: #f3e8ff !important;
-    }
-
-    html:not(.dark) .glass-card {
-      background: #ffffff !important;
-      border: 1.5px solid #e9d5ff !important;
-      box-shadow: 0 10px 30px -12px rgba(168, 85, 247, 0.12), 0 4px 12px -4px rgba(148, 163, 184, 0.1) !important;
-    }
-
-    html:not(.dark) .emerald-glow {
-      box-shadow: 0 0 25px -5px rgba(134, 239, 172, 0.65) !important;
-      border-color: #86efac !important;
-    }
-
-    /* سطوح داخلی در تم لایت */
-    html:not(.dark) .bg-\[\#06090e\],
-    html:not(.dark) .bg-\[\#070b12\],
-    html:not(.dark) .bg-\[\#080d15\],
-    html:not(.dark) .bg-\[\#080d15\]\/90,
-    html:not(.dark) .bg-\[\#080d15\]\/60,
-    html:not(.dark) .bg-slate-900,
-    html:not(.dark) .bg-slate-900\/80 {
-      background-color: #faf7ff !important;
-      border-color: #e9d5ff !important;
-    }
-
-    html:not(.dark) .bg-slate-800 {
-      background-color: #f3e8ff !important;
-      color: #475569 !important;
-      border-color: #e9d5ff !important;
-    }
-
-    html:not(.dark) .hover\:bg-slate-700:hover,
-    html:not(.dark) .hover\:bg-slate-800:hover,
-    html:not(.dark) .hover\:bg-slate-900:hover,
-    html:not(.dark) .hover\:bg-slate-900\/50:hover {
-      background-color: #fce7f3 !important;
-    }
-
-    /* رنگ‌های متن در تم لایت */
-    html:not(.dark) .text-white,
-    html:not(.dark) .text-slate-100,
-    html:not(.dark) .text-slate-200 {
-      color: #1e293b !important;
-    }
-    html:not(.dark) .text-slate-300 {
-      color: #334155 !important;
-    }
-    html:not(.dark) .text-slate-400,
-    html:not(.dark) .text-slate-500 {
-      color: #64748b !important;
-    }
-
-    /* جایگزینی رنگ‌های تند با پالت پاستلی (سبز نعنایی، صورتی، آبی آسمانی، بنفش یاسی) */
-    html:not(.dark) .bg-emerald-500,
-    html:not(.dark) .from-emerald-500.to-teal-500 {
-      background: linear-gradient(to left, #bbf7d0, #86efac) !important;
-      color: #14532d !important;
-      border: 1px solid #86efac !important;
-    }
-    html:not(.dark) .bg-emerald-500\/15,
-    html:not(.dark) .bg-emerald-500\/20,
-    html:not(.dark) .bg-emerald-500\/10 {
-      background-color: #dcfce7 !important;
-      border-color: #86efac !important;
-      color: #166534 !important;
-    }
-    html:not(.dark) .text-emerald-400,
-    html:not(.dark) .text-emerald-300,
-    html:not(.dark) .text-emerald-200 {
-      color: #15803d !important;
-    }
-
-    html:not(.dark) .bg-cyan-500 {
-      background-color: #bae6fd !important;
-      color: #0c4a6e !important;
-      border: 1px solid #7dd3fc !important;
-    }
-    html:not(.dark) .bg-cyan-500\/15,
-    html:not(.dark) .bg-cyan-500\/10 {
-      background-color: #e0f2fe !important;
-      border-color: #bae6fd !important;
-      color: #0369a1 !important;
-    }
-    html:not(.dark) .text-cyan-400,
-    html:not(.dark) .text-cyan-300 {
-      color: #0284c7 !important;
-    }
-
-    html:not(.dark) .bg-amber-500\/15,
-    html:not(.dark) .bg-amber-500\/20 {
-      background-color: #fce7f3 !important;
-      border-color: #f9a8d4 !important;
-      color: #9d174d !important;
-    }
-    html:not(.dark) .text-amber-300,
-    html:not(.dark) .text-amber-300\/90,
-    html:not(.dark) .text-amber-400 {
-      color: #be185d !important;
-    }
-
-    html:not(.dark) .bg-rose-500\/15,
-    html:not(.dark) .bg-rose-500\/20 {
-      background-color: #ffe4e6 !important;
-      border-color: #fda4af !important;
-      color: #9f1239 !important;
-    }
-
-    /* نوارهای پیشرفت پاستلی */
-    html:not(.dark) .from-emerald-400.to-cyan-500 {
-      background: linear-gradient(to left, #86efac, #93c5fd, #d8b4fe) !important;
-    }
-    html:not(.dark) .from-emerald-400.to-teal-500 {
-      background: linear-gradient(to left, #86efac, #bbf7d0) !important;
-    }
-    html:not(.dark) .from-cyan-400.to-blue-500 {
-      background: linear-gradient(to left, #93c5fd, #d8b4fe) !important;
-    }
-
-    /* نوار تایمر شناور و جدول در تم لایت */
-    html:not(.dark) #sticky-timer-bar {
-      background-color: rgba(255, 255, 255, 0.96) !important;
-      border-color: #d8b4fe !important;
-    }
-    html:not(.dark) thead tr {
-      background-color: #f3e8ff !important;
-      color: #4c1d95 !important;
-    }
-    html:not(.dark) tbody {
-      border-color: #f3e8ff !important;
-    }
-    html:not(.dark) .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) {
-      border-color: #f1f5f9 !important;
-    }
-    html:not(.dark) .border-slate-800,
-    html:not(.dark) .border-slate-800\/80,
-    html:not(.dark) .border-slate-800\/90,
-    html:not(.dark) .border-slate-700 {
-      border-color: #e9d5ff !important;
-    }
-
-    html:not(.dark) #rorschach-lock-overlay {
-      background-color: rgba(250, 245, 255, 0.88) !important;
-    }
-
-    /* رنگ‌بندی ملایم پاستلی برای ۳ کارت اپیزود در تم لایت */
-    html:not(.dark) #episodes-grid > div:nth-child(1) {
-      border-color: #bbf7d0 !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%) !important;
-    }
-    html:not(.dark) #episodes-grid > div:nth-child(2) {
-      border-color: #fbcfe8 !important;
-      background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%) !important;
-    }
-    html:not(.dark) #episodes-grid > div:nth-child(3) {
-      border-color: #e9d5ff !important;
-      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%) !important;
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.015); }
-    }
-    .animate-pulse-soft {
-      animation: pulseSoft 2.4s ease-in-out infinite;
-    }
-
+    /* انیمیشن نرم مودال و توست */
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pop-in {
-      animation: popIn 0.22s ease-out forwards;
-    }
+    .animate-pop { animation: popIn 0.2s ease-out; }
   </style>
 </head>
-<body class="min-h-screen bg-[#06090e] text-slate-200 selection:bg-emerald-500/30 selection:text-emerald-200 pb-24">
+<body class="min-h-screen antialiased pb-24">
 
-  <!-- نوار تایمر شناور (وقتی تایمری فعال باشد نمایش داده می‌شود) -->
-  <div id="sticky-timer-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-[#0d131d]/95 backdrop-blur-md border border-emerald-500/50 rounded-2xl px-4 py-3 shadow-2xl emerald-glow flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3 min-w-0">
-      <span class="relative flex h-3 w-3 shrink-0">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-      </span>
-      <div class="truncate">
-        <div id="sticky-timer-label" class="text-xs text-slate-400 truncate">تایمر فعال</div>
-        <div id="sticky-timer-clock" class="text-lg font-extrabold text-emerald-400 tracking-wider tabular-nums">00:00</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button id="sticky-timer-toggle" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100 transition">توقف</button>
-      <button id="sticky-timer-stop" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-semibold text-rose-300 transition">لغو</button>
+  <!-- بنر هشدار مرورگرهای داخلی (تلگرام / واتساپ / اینستاگرام) -->
+  <div id="inapp-banner" class="hidden bg-[#ffe0eb] text-[#a33b62] dark:bg-amber-500/15 dark:text-amber-300 border-b border-[#ffd0e1] dark:border-amber-500/30 px-4 py-2.5 text-xs font-bold">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <span>⚠️ برای ذخیره مطمئن تیک‌ها و نصب روی گوشی، این صفحه را در مرورگر اصلی (Chrome یا Safari) باز کنید.</span>
+      <button id="btn-close-inapp" type="button" class="shrink-0 px-2 py-1 rounded-lg bg-white/70 dark:bg-slate-800 text-xs">✕</button>
     </div>
   </div>
 
-  <!-- هدر اصلی -->
-  <header class="sticky top-0 z-40 bg-[#06090e]/90 backdrop-blur-lg border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- لوگو و عنوان -->
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
-            <path d="M9 21h6"/>
-            <path d="M12 7v4"/>
-            <path d="M10 9h4"/>
+  <!-- ==================== هدر اصلی ==================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-[#0a0e14]/90 border-b border-[#edf0f5] dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- لوگو (مغز با تیک) و عنوان -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-sm shrink-0 border border-[#d8f3dc] dark:border-emerald-500/30">
+          <svg class="w-full h-full" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="آیکون مغز با تیک">
+            <defs>
+              <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0c1926"/>
+                <stop offset="100%" stop-color="#102b30"/>
+              </linearGradient>
+              <linearGradient id="hdrBrain" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="28" fill="url(#hdrBg)"/>
+            <path d="M61 31 C49 27,36 34,35 46 C27 49,24 59,29 68 C25 77,31 87,42 89 C46 96,56 98,61 93 Z" fill="none" stroke="url(#hdrBrain)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M47 45 C41 47,39 54,45 57 M40 67 C45 65,51 68,50 75 M46 81 C51 80,55 83,55 87" fill="none" stroke="url(#hdrBrain)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M67 31 C79 27,92 34,93 46 C101 49,104 59,99 68 C103 77,97 87,86 89 C82 96,72 98,67 93 Z" fill="none" stroke="url(#hdrBrain)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M81 45 C87 47,89 54,83 57 M88 67 C83 65,77 68,78 75" fill="none" stroke="url(#hdrBrain)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="92" cy="90" r="20" fill="#10b981" stroke="#0c1926" stroke-width="5"/>
+            <path d="M83 90.5 L89.5 97 L102 83.5" fill="none" stroke="#061216" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">ردیاب هوشمند کنکور ارشد وزارت بهداشت</h1>
-          <div class="flex items-center flex-wrap gap-2 text-xs text-slate-400 mt-0.5">
-            <span id="today-jalali-display" class="text-cyan-400 font-semibold">امروز: ...</span>
-            <span class="text-slate-600">•</span>
-            <span id="save-status-indicator" class="text-emerald-400/90 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              ذخیره شد ✓
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white truncate">
+            ردیاب کنکور ارشد وزارت بهداشت
+          </h1>
+          <div class="flex items-center gap-2 mt-0.5 text-xs">
+            <span id="today-jalali-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#dbeeff] text-[#2c628a] dark:bg-sky-500/15 dark:text-sky-300 font-semibold">
+              ...
             </span>
           </div>
         </div>
       </div>
 
-      <!-- ابزارهای هدر -->
-      <div class="flex items-center flex-wrap gap-2">
-        <!-- دکمه سوییچ تم لایت / دارک -->
-        <button id="btn-toggle-theme" title="تغییر تم لایت / دارک" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+      <!-- دکمه‌های کنترل هدر -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btn-theme-toggle" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#ede4ff] text-[#5b3ec4] hover:bg-[#e1d4ff] dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700">
           <span id="theme-icon">☀️</span>
-          <span id="theme-label">تم لایت</span>
+          <span id="theme-label">پاستلی</span>
         </button>
 
-        <!-- پیشرفت کل -->
-        <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2 text-xs">
-          <span class="text-slate-400">پیشرفت کل:</span>
-          <span id="overall-progress-text" class="font-bold text-emerald-400">۰٪</span>
-        </div>
-
-        <!-- دکمه نوتیفیکیشن -->
-        <button id="btn-enable-notif" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-          <span id="notif-btn-text">فعال‌سازی اعلان تایمر</span>
+        <button id="btn-notif-toggle" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#d8f3dc] text-[#286649] hover:bg-[#c5ebd0] dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25">
+          <span>🔔</span>
+          <span id="notif-label">اعلان تایمر</span>
         </button>
 
-        <!-- دکمه صدا -->
-        <button id="btn-toggle-sound" title="قطع/وصل صدای تایمر" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
-          <svg id="icon-sound-on" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-          <svg id="icon-sound-off" class="w-4 h-4 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+        <button id="btn-open-backup" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#dbeeff] text-[#2c628a] hover:bg-[#c8e3fc] dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500/25">
+          <span>💾</span>
+          <span>بکاپ JSON</span>
         </button>
 
-        <!-- دکمه تنظیمات و پشتیبان‌گیری -->
-        <button id="btn-open-settings" title="تنظیمات و پشتیبان‌گیری" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <button id="btn-open-pwa" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#ffe0eb] text-[#a33b62] hover:bg-[#ffd0e1] dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+          <span>📲</span>
+          <span>نصب روی گوشی</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
+  <!-- ==================== محتوای اصلی ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-5 space-y-6">
 
-    <!-- بنر هوشمند مرورهای امروز -->
-    <section id="due-today-banner" class="hidden glass-card rounded-2xl p-4 border-amber-500/40 bg-gradient-to-l from-amber-500/10 to-transparent">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-amber-300">مرورهای ۲۴ ساعته امروز و معوقه</h2>
-            <p class="text-xs text-slate-400">این درس‌ها باید امروز مرور شوند تا در حافظه بلندمدت تثبیت گردند:</p>
-          </div>
+    <!-- بنر مرورهای امروز (۲۴ ساعته) -->
+    <section id="today-reviews-banner" class="hidden surface-card rounded-3xl p-4 sm:p-5 border-r-4 border-r-[#d6688f] dark:border-r-emerald-400">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">⏰</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">مرورهای ۲۴ ساعته امروز</h2>
+          <span id="today-reviews-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#ffe0eb] text-[#a33b62] dark:bg-emerald-500/20 dark:text-emerald-300">۰</span>
         </div>
-        <span id="due-today-count" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">۰ درس</span>
+        <span class="text-xs text-slate-500 dark:text-slate-400">مرور فردای مطالعه، کلید تثبیت در حافظه بلندمدت است</span>
       </div>
-      <div id="due-today-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      <div id="today-reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- بخش ۱: کارت‌های اپیزودها، نوار پیشرفت و پیش‌بینی ۸ روزه -->
+    <!-- بخش ۱: نقشه راه ۳ اپیزود (استاندارد ۸ روزه) -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-2 h-6 rounded-full bg-emerald-500 inline-block"></span>
-            نقشه راه اپیزودها و پیش‌بینی استاندارد ۸ روزه
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">هر اپیزود شامل ۷ درس (۷ روز مطالعه) + ۱ روز کامل مرور نهایی است.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">نقشه راه ۳ اپیزود مطالعه</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">استاندارد هر اپیزود: ۸ روز (۷ روز مطالعه + ۱ روز مرور جامع انتهای اپیزود)</p>
+        </div>
+        <div id="overall-progress-pill" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500/15 dark:text-emerald-300">
+          پیشرفت کل: ۰ از ۲۱ درس (۰٪)
         </div>
       </div>
 
-      <div id="episodes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- کارت‌های ۳ اپیزود با جاوااسکریپت رندر می‌شوند -->
-      </div>
+      <div id="episodes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- بخش ۲: جدول تعاملی مطالعه و مرور -->
-    <section class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-2 h-6 rounded-full bg-cyan-500 inline-block"></span>
-            جدول تعاملی مطالعه و مرور
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">روی <strong class="text-emerald-400">نام هر درس</strong> کلیک کنید تا تیک بخورد و تاریخ خواندن را وارد کنید؛ تاریخ مرور فردا خودکار محاسبه می‌شود.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">جدول تعاملی مطالعه و مرور</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">روی نام هر درس کلیک کنید تا تیک بخورد و تاریخ خواندن را ثبت کنید؛ تاریخ مرور فردا خودکار محاسبه می‌شود.</p>
         </div>
 
         <!-- تب‌های فیلتر اپیزود -->
-        <div id="table-filter-tabs" class="flex items-center flex-wrap gap-1.5 bg-[#06090e] p-1.5 rounded-2xl border border-slate-800">
-          <button data-filter="all" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950">همه اپیزودها</button>
-          <button data-filter="ep1" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">اپیزود اول</button>
-          <button data-filter="ep2" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">اپیزود دوم</button>
-          <button data-filter="ep3" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">اپیزود سوم</button>
+        <div id="table-filter-tabs" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition">همه اپیزودها</button>
+          <button type="button" data-filter="1" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition">اپیزود ۱</button>
+          <button type="button" data-filter="2" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition">اپیزود ۲</button>
+          <button type="button" data-filter="3" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition">اپیزود ۳</button>
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-800/90">
-        <table class="w-full text-right border-collapse min-w-[780px]">
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[680px] text-right border-collapse">
           <thead>
-            <tr class="bg-[#080d15] text-slate-400 text-xs border-b border-slate-800">
-              <th class="py-3.5 px-4 font-bold">نام درس</th>
-              <th class="py-3.5 px-3 font-bold w-32">نام اپیزود</th>
-              <th class="py-3.5 px-3 font-bold w-40">تاریخ خواندن درس</th>
-              <th class="py-3.5 px-3 font-bold w-52">تاریخ مرور فردا</th>
-              <th class="py-3.5 px-3 font-bold w-48">مرور نهایی (۳۰ تا ۶۰ دقیقه)</th>
+            <tr class="border-b border-[#edf0f5] dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <th class="py-3 px-3 font-bold">نام درس</th>
+              <th class="py-3 px-3 font-bold w-28">نام اپیزود</th>
+              <th class="py-3 px-3 font-bold w-36">تاریخ خواندن درس</th>
+              <th class="py-3 px-3 font-bold w-44">تاریخ مرور فردا</th>
+              <th class="py-3 px-3 font-bold w-36">مرور نهایی</th>
             </tr>
           </thead>
-          <tbody id="study-table-body" class="divide-y divide-slate-800/70 text-sm">
-            <!-- ردیف‌های جدول با جاوااسکریپت رندر می‌شوند -->
-          </tbody>
+          <tbody id="study-table-body" class="divide-y divide-[#edf0f5] dark:divide-slate-800/70 text-xs sm:text-sm"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- بخش ۳: روتین ثابت روزانه کنکوری -->
-    <section class="space-y-4">
-      <div>
-        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-          <span class="w-2 h-6 rounded-full bg-amber-500 inline-block"></span>
-          روتین ثابت روزانه کنکوری
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">تعهد روزانه به زبان انگلیسی و کتاب آزمون‌های روانی مارنات (MMPI و رورشاخ)</p>
-      </div>
+    <!-- بخش ۳: روتین روزانه زبان و کتاب مارنات -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- کارت الف: زبان انگلیسی -->
-        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-3">
+      <!-- کارت زبان انگلیسی -->
+      <div class="surface-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg bg-[#dbeeff] dark:bg-sky-500/15">🇬🇧</span>
               <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-2">
-                  ۱ ساعت در روز
-                </span>
-                <h3 class="text-lg font-extrabold text-white">روتین روزانه زبان انگلیسی</h3>
-              </div>
-              <div class="text-left">
-                <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-                  زنجیره مطالعه: <span id="eng-streak-count">۰</span> روز 🔥
-                </div>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">روتین روزانه زبان انگلیسی</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">هر روز ۱ ساعت (لغات + درک مطلب)</p>
               </div>
             </div>
-
-            <!-- چک‌لیست روزانه زبان -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label class="flex items-center gap-3 p-3 rounded-2xl bg-[#080d15] border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition">
-                <input id="eng-vocab-check" type="checkbox" class="w-5 h-5 rounded accent-cyan-500 cursor-pointer" />
-                <div>
-                  <div class="text-sm font-bold text-slate-100">مرور لغات روزانه</div>
-                  <div class="text-xs text-slate-400">لغات تخصصی و عمومی</div>
-                </div>
-              </label>
-
-              <label class="flex items-center gap-3 p-3 rounded-2xl bg-[#080d15] border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition">
-                <input id="eng-reading-check" type="checkbox" class="w-5 h-5 rounded accent-cyan-500 cursor-pointer" />
-                <div>
-                  <div class="text-sm font-bold text-slate-100">تمرین درک مطلب</div>
-                  <div class="text-xs text-slate-400">Reading & Passage</div>
-                </div>
-              </label>
-            </div>
-
-            <!-- تایمر ۶۰ دقیقه‌ای زبان -->
-            <div class="rounded-2xl bg-[#070b12] border border-slate-800 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="text-center sm:text-right">
-                <div class="text-xs text-slate-400 mb-1">تایمر مطالعه زبان (با اعلان پایان)</div>
-                <div id="eng-timer-display" class="text-3xl sm:text-4xl font-black text-cyan-400 tracking-widest tabular-nums">60:00</div>
-              </div>
-              <div class="flex flex-wrap items-center justify-center gap-2">
-                <button id="eng-timer-start" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">شروع ۶۰ دقیقه</button>
-                <button id="eng-timer-pause" class="hidden px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">توقف</button>
-                <button id="eng-timer-reset" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">ریست</button>
-              </div>
-            </div>
+            <span id="english-today-status" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-[#ede4ff] text-[#5b3ec4] dark:bg-slate-800 dark:text-slate-300">در انتظار</span>
           </div>
 
-          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
-            <div id="eng-today-status" class="text-xs text-slate-400">وضعیت امروز: هنوز ثبت نشده</div>
-            <button id="eng-log-today" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
-              ثبت تکمیل ۱ ساعت امروز ✓
+          <!-- چک‌لیست روزانه زبان -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="surface-sub rounded-2xl p-3 flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="chk-eng-vocab" type="checkbox" class="w-4 h-4 accent-[#40916c] dark:accent-emerald-500 rounded cursor-pointer" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">مرور لغات روزانه</span>
+            </label>
+            <label class="surface-sub rounded-2xl p-3 flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="chk-eng-reading" type="checkbox" class="w-4 h-4 accent-[#40916c] dark:accent-emerald-500 rounded cursor-pointer" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">تمرین درک مطلب</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- تایمر ۶۰ دقیقه‌ای زبان -->
+        <div class="surface-sub rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">تایمر مطالعه زبان (۶۰ دقیقه)</div>
+            <div id="eng-timer-display" class="text-xl font-extrabold tracking-wider text-slate-800 dark:text-sky-300 mt-0.5" dir="ltr">60:00</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-eng-start" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#dbeeff] text-[#2c628a] hover:bg-[#c8e3fc] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition">
+              شروع تایمر
+            </button>
+            <button id="btn-eng-reset" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+              ریست
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- کارت کتاب آزمون‌های روانی مارنات (MMPI و رورشاخ) -->
+      <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg bg-[#ede4ff] dark:bg-emerald-500/15">📘</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">کتاب آزمون‌های روانی مارنات</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">مرور ۵ صفحه دیروز + ۵ صفحه جدید امروز</p>
+            </div>
+          </div>
+          <button id="btn-open-marnat-settings" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#ede4ff] text-[#5b3ec4] hover:bg-[#e1d4ff] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            ⚙️ تنظیم صفحات
+          </button>
+        </div>
+
+        <!-- بخش MMPI -->
+        <div class="surface-sub rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-800 dark:text-emerald-300">بخش اول: آزمون MMPI</span>
+            <span id="mmpi-stats-text" class="text-slate-600 dark:text-slate-300">۰ از ۱۲۰ صفحه (۰٪)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="mmpi-progress-bar" class="h-full rounded-full bg-[#40916c] dark:bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <input id="chk-mmpi-review" type="checkbox" class="w-4 h-4 accent-[#40916c] dark:accent-emerald-500 rounded cursor-pointer" />
+              <span>گام ۱: مرور ۵ صفحه دیروز انجام شد</span>
+            </label>
+            <button id="btn-mmpi-add5" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] hover:bg-[#c5ebd0] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 transition">
+              + ثبت ۵ صفحه جدید امروز
             </button>
           </div>
         </div>
 
-        <!-- کارت ب: کتاب آزمون‌های روانی مارنات (MMPI و رورشاخ) -->
-        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-2">
-                  روزانه ۵ صفحه + مرور ۵ صفحه دیروز
-                </span>
-                <h3 class="text-lg font-extrabold text-white">کتاب آزمون‌های روانی مارنات</h3>
-              </div>
-              <button id="btn-marnat-settings" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-                تنظیمات صفحات
+        <!-- بخش رورشاخ (باز شدن خودکار با تکمیل MMPI) -->
+        <div id="rorschach-box" class="surface-sub rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-800 dark:text-sky-300">بخش دوم: تست رورشاخ</span>
+            <span id="rorschach-badge" class="px-2 py-0.5 rounded-lg text-[11px] bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">🔒 قفل تا تکمیل MMPI</span>
+          </div>
+          <div id="rorschach-content" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>🎉 تبریک! MMPI تمام شد و رورشاخ باز شد</span>
+              <span id="rorschach-stats-text" class="font-bold">۰ از ۱۰۰ صفحه (۰٪)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="rorschach-progress-bar" class="h-full rounded-full bg-[#7e5bef] dark:bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                <input id="chk-rorschach-review" type="checkbox" class="w-4 h-4 accent-[#7e5bef] dark:accent-sky-400 rounded cursor-pointer" />
+                <span>گام ۱: مرور ۵ صفحه دیروز انجام شد</span>
+              </label>
+              <button id="btn-rorschach-add5" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ede4ff] text-[#5b3ec4] hover:bg-[#e1d4ff] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition">
+                + ثبت ۵ صفحه جدید امروز
               </button>
-            </div>
-
-            <!-- بخش MMPI -->
-            <div class="rounded-2xl bg-[#080d15] border border-slate-800 p-4 space-y-3">
-              <div class="flex items-center justify-between text-sm">
-                <span class="font-bold text-emerald-300">بخش اول: آزمون MMPI</span>
-                <span id="mmpi-stats-text" class="text-xs font-bold text-slate-300">۰ از ۱۲۰ صفحه (۰٪)</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                <div id="mmpi-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-
-              <!-- روند اجباری روزانه MMPI -->
-              <div id="mmpi-daily-controls" class="space-y-2.5 pt-1">
-                <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
-                  <input id="mmpi-yesterday-review" type="checkbox" class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
-                  <span>گام ۱: <strong class="text-amber-300">مرور ۵ صفحه دیروز</strong> انجام شد</span>
-                </label>
-                <div class="flex items-center gap-2">
-                  <button id="mmpi-add-5" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
-                    گام ۲: ثبت مطالعه ۵ صفحه جدید امروز (+۵)
-                  </button>
-                </div>
-              </div>
-              <div id="mmpi-completed-badge" class="hidden p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center">
-                تبریک! بخش MMPI با موفقیت ۱۰۰٪ تکمیل شد. بخش تست رورشاخ اکنون باز است! 🎉
-              </div>
-            </div>
-
-            <!-- بخش تست رورشاخ (قفل تا ۱۰۰٪ شدن MMPI) -->
-            <div id="rorschach-card" class="relative rounded-2xl bg-[#080d15] border border-slate-800 p-4 space-y-3 overflow-hidden">
-              <!-- لایه قفل -->
-              <div id="rorschach-lock-overlay" class="absolute inset-0 z-10 bg-[#06090e]/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
-                <svg class="w-6 h-6 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                <div class="text-xs font-bold text-slate-300">بخش تست رورشاخ قفل است</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">پس از تکمیل ۱۰۰٪ بخش MMPI به صورت خودکار باز می‌شود.</div>
-              </div>
-
-              <div class="flex items-center justify-between text-sm">
-                <span class="font-bold text-cyan-300">بخش دوم: تست رورشاخ</span>
-                <span id="rorschach-stats-text" class="text-xs font-bold text-slate-300">۰ از ۱۰۰ صفحه (۰٪)</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                <div id="rorschach-progress-bar" class="h-full bg-gradient-to-l from-cyan-400 to-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-
-              <div id="rorschach-daily-controls" class="space-y-2.5 pt-1">
-                <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
-                  <input id="rorschach-yesterday-review" type="checkbox" class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
-                  <span>گام ۱: <strong class="text-amber-300">مرور ۵ صفحه دیروز</strong> انجام شد</span>
-                </label>
-                <button id="rorschach-add-5" class="w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
-                  گام ۲: ثبت مطالعه ۵ صفحه جدید رورشاخ (+۵)
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -562,168 +333,260 @@
     </section>
   </main>
 
-  <!-- ==================== مودال انتخاب تاریخ شمسی ==================== -->
-  <div id="jalali-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 space-y-5 animate-pop-in">
+  <!-- ==================== نوار شناور تایمر فعال ==================== -->
+  <div id="global-timer-pill" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md rounded-2xl px-4 py-3 shadow-xl border bg-white dark:bg-[#121823] border-[#d8f3dc] dark:border-emerald-500/40 flex items-center justify-between gap-3 animate-pop">
+    <div class="min-w-0">
+      <div id="global-timer-title" class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">تایمر فعال</div>
+      <div id="global-timer-clock" class="text-lg font-extrabold text-[#40916c] dark:text-emerald-400" dir="ltr">00:00</div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btn-global-pause" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#dbeeff] text-[#2c628a] dark:bg-slate-800 dark:text-sky-300">توقف</button>
+      <button id="btn-global-stop" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ffe0eb] text-[#a33b62] dark:bg-rose-500/20 dark:text-rose-300">پایان</button>
+    </div>
+  </div>
+
+  <!-- ==================== توست پیام‌های سیستم ==================== -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none space-y-2"></div>
+
+  <!-- ==================== مودال ثبت تاریخ خواندن درس ==================== -->
+  <div id="modal-lesson-date" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 id="jalali-modal-title" class="text-base font-extrabold text-white">انتخاب تاریخ شمسی</h3>
-        <button id="jalali-modal-close" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">✕</button>
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">ثبت تاریخ خواندن درس</h3>
+        <button type="button" data-close-modal="modal-lesson-date" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold">✕</button>
       </div>
-      <p id="jalali-modal-subtitle" class="text-xs text-slate-400 leading-relaxed"></p>
-
-      <div class="grid grid-cols-3 gap-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1.5">روز</label>
-          <select id="jp-day" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"></select>
+      <p id="modal-lesson-title" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400">تاریخ خواندن درس (انتخاب از لیست شمسی)</label>
+          <button id="btn-lesson-date-today" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#dbeeff] text-[#2c628a] dark:bg-sky-500/20 dark:text-sky-300">انتخاب امروز</button>
         </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1.5">ماه</label>
-          <select id="jp-month" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"></select>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="sel-lesson-day" class="px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#40916c] dark:focus:ring-emerald-400"></select>
+          <select id="sel-lesson-month" class="px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#40916c] dark:focus:ring-emerald-400"></select>
+          <select id="sel-lesson-year" class="px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#40916c] dark:focus:ring-emerald-400">
+            <option value="1405">۱۴۰۵</option>
+            <option value="1406">۱۴۰۶</option>
+          </select>
         </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1.5">سال</label>
-          <select id="jp-year" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"></select>
-        </div>
+        <p id="modal-lesson-tomorrow-preview" class="text-xs text-[#40916c] dark:text-emerald-400 font-semibold pt-1"></p>
       </div>
-
       <div class="flex items-center justify-between gap-2 pt-2">
-        <button id="jp-today-btn" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition">انتخاب امروز</button>
-        <div class="flex items-center gap-2">
-          <button id="jp-clear-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">پاک کردن</button>
-          <button id="jp-confirm-btn" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">ثبت تاریخ</button>
+        <button id="btn-lesson-uncheck" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-[#ffe0eb] text-[#a33b62] dark:bg-rose-500/20 dark:text-rose-300">برداشتن تیک</button>
+        <div class="flex items-center gap-2 mr-auto">
+          <button type="button" data-close-modal="modal-lesson-date" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">انصراف</button>
+          <button id="btn-lesson-save" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500 dark:text-slate-950">ثبت و ذخیره</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== مودال مرور نهایی انتهای اپیزود ==================== -->
-  <div id="final-review-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col animate-pop-in overflow-hidden">
-      <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
+  <!-- ==================== مودال مرور جامع انتهای اپیزود ==================== -->
+  <div id="modal-final-review" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden animate-pop">
+      <div class="p-4 sm:p-5 border-b border-[#edf0f5] dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h3 id="fr-modal-title" class="text-base sm:text-lg font-extrabold text-emerald-400">مرور نهایی انتهای اپیزود</h3>
-          <p class="text-xs text-slate-400 mt-0.5">برای هر درس بین ۳۰ تا ۶۰ دقیقه زمان مرور اختصاص دهید و تیک بزنید.</p>
+          <h3 id="final-review-title" class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">مرور جامع انتهای اپیزود</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">برای هر درس ۳۰ تا ۶۰ دقیقه زمان بگذارید و پس از پایان تیک بزنید.</p>
         </div>
-        <button id="fr-modal-close" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+        <button type="button" data-close-modal="modal-final-review" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold">✕</button>
       </div>
-      <div id="fr-modal-list" class="p-5 overflow-y-auto space-y-3"></div>
+      <div id="final-review-list" class="p-4 sm:p-5 overflow-y-auto space-y-2.5"></div>
     </div>
   </div>
 
   <!-- ==================== مودال تنظیمات صفحات مارنات ==================== -->
-  <div id="marnat-settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 space-y-5 animate-pop-in">
+  <div id="modal-marnat-settings" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-white">تنظیمات صفحات کتاب مارنات</h3>
-        <button id="marnat-settings-close" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">تنظیمات صفحات کتاب مارنات</h3>
+        <button type="button" data-close-modal="modal-marnat-settings" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold">✕</button>
       </div>
-
-      <div class="space-y-4">
-        <div class="p-3.5 rounded-2xl bg-[#080d15] border border-slate-800 space-y-3">
-          <div class="text-xs font-bold text-emerald-400">بخش MMPI</div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">تعداد کل صفحات</label>
-              <input id="input-mmpi-total" type="number" min="1" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">صفحه فعلی خوانده‌شده</label>
-              <input id="input-mmpi-current" type="number" min="0" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-            </div>
-          </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="space-y-1">
+          <label for="inp-mmpi-total" class="font-bold text-slate-600 dark:text-slate-300">کل صفحات MMPI</label>
+          <input id="inp-mmpi-total" type="number" min="5" max="1000" class="w-full px-3 py-2 rounded-xl surface-sub text-slate-800 dark:text-white font-bold" />
         </div>
-
-        <div class="p-3.5 rounded-2xl bg-[#080d15] border border-slate-800 space-y-3">
-          <div class="text-xs font-bold text-cyan-400">بخش تست رورشاخ</div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">تعداد کل صفحات</label>
-              <input id="input-rorschach-total" type="number" min="1" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">صفحه فعلی خوانده‌شده</label>
-              <input id="input-rorschach-current" type="number" min="0" class="w-full bg-[#06090e] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-            </div>
-          </div>
+        <div class="space-y-1">
+          <label for="inp-mmpi-current" class="font-bold text-slate-600 dark:text-slate-300">صفحه فعلی MMPI</label>
+          <input id="inp-mmpi-current" type="number" min="0" max="1000" class="w-full px-3 py-2 rounded-xl surface-sub text-slate-800 dark:text-white font-bold" />
+        </div>
+        <div class="space-y-1">
+          <label for="inp-ror-total" class="font-bold text-slate-600 dark:text-slate-300">کل صفحات رورشاخ</label>
+          <input id="inp-ror-total" type="number" min="5" max="1000" class="w-full px-3 py-2 rounded-xl surface-sub text-slate-800 dark:text-white font-bold" />
+        </div>
+        <div class="space-y-1">
+          <label for="inp-ror-current" class="font-bold text-slate-600 dark:text-slate-300">صفحه فعلی رورشاخ</label>
+          <input id="inp-ror-current" type="number" min="0" max="1000" class="w-full px-3 py-2 rounded-xl surface-sub text-slate-800 dark:text-white font-bold" />
         </div>
       </div>
-
-      <div class="flex justify-end gap-2">
-        <button id="marnat-settings-save" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">ذخیره تغییرات</button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-close-modal="modal-marnat-settings" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">انصراف</button>
+        <button id="btn-save-marnat-settings" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500 dark:text-slate-950">ذخیره تنظیمات</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== مودال تنظیمات و پشتیبان‌گیری JSON ==================== -->
-  <div id="app-settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 space-y-5 animate-pop-in">
+  <!-- ==================== مودال بکاپ و بازیابی JSON ==================== -->
+  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-white">پشتیبان‌گیری و مدیریت داده‌ها</h3>
-        <button id="app-settings-close" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">بکاپ و بازیابی اطلاعات (JSON)</h3>
+        <button type="button" data-close-modal="modal-backup" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold">✕</button>
       </div>
-      <p class="text-xs text-slate-400 leading-relaxed">اطلاعات شما به صورت خودکار ذخیره می‌شود. همچنین می‌توانید فایل پشتیبان (JSON) تهیه کرده یا آن را بازیابی کنید.</p>
 
-      <div class="grid grid-cols-1 gap-2.5">
-        <button id="btn-export-json" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
-          دانلود فایل پشتیبان (Export JSON)
+      <div id="backup-summary" class="surface-sub rounded-2xl p-3.5 text-xs space-y-1.5 text-slate-600 dark:text-slate-300"></div>
+
+      <div class="space-y-2.5">
+        <button id="btn-download-json" type="button" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#d8f3dc] text-[#286649] hover:bg-[#c5ebd0] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 transition">
+          ⬇️ دانلود فایل بکاپ JSON
         </button>
-        <label class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold text-center cursor-pointer transition">
-          بازیابی فایل پشتیبان (Import JSON)
-          <input id="input-import-json" type="file" accept=".json" class="hidden" />
+
+        <label class="block w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center cursor-pointer bg-[#dbeeff] text-[#2c628a] hover:bg-[#c8e3fc] dark:bg-sky-500/20 dark:text-sky-300 dark:hover:bg-sky-500/30 transition">
+          ⬆️ بازیابی از فایل JSON
+          <input id="input-restore-json" type="file" accept=".json,application/json" class="hidden" />
         </label>
-        <button id="btn-test-sound" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
-          تست صدای اعلان تایمر 🔔
+      </div>
+
+      <div class="pt-2 border-t border-[#edf0f5] dark:border-slate-800 space-y-2">
+        <div id="reset-confirm-box" class="hidden p-3 rounded-2xl bg-[#ffe0eb] dark:bg-rose-500/15 text-xs space-y-2">
+          <p class="font-bold text-[#a33b62] dark:text-rose-300">آیا مطمئن هستید؟ تمام تیک‌ها و تاریخ‌ها پاک می‌شوند.</p>
+          <div class="flex gap-2">
+            <button id="btn-reset-confirm-yes" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-[#d6688f] text-white dark:bg-rose-500">بله، پاک شود</button>
+            <button id="btn-reset-confirm-no" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-white/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300">انصراف</button>
+          </div>
+        </div>
+        <button id="btn-ask-reset" type="button" class="w-full py-2 rounded-xl text-xs font-bold text-[#a33b62] dark:text-rose-400 hover:bg-[#ffe0eb]/60 dark:hover:bg-rose-500/10 transition">
+          🗑️ بازنشانی کامل داده‌ها
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== مودال پایان تایمر ==================== -->
-  <div id="timer-done-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 text-center space-y-4 border-emerald-500/60 emerald-glow animate-pop-in">
-      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-3xl">
-        🎉
+  <!-- ==================== مودال نصب روی گوشی (تمیز و بدون فایل اضافی) ==================== -->
+  <div id="modal-pwa" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">نصب روی صفحه اصلی گوشی</h3>
+        <button type="button" data-close-modal="modal-pwa" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 text-xs font-bold">✕</button>
       </div>
-      <h3 id="timer-done-title" class="text-lg font-extrabold text-emerald-400">زمان مطالعه به پایان رسید!</h3>
-      <p id="timer-done-body" class="text-sm text-slate-300 leading-relaxed">خسته نباشی قهرمان! یک قدم دیگه به هدف نزدیک‌تر شدی.</p>
-      <button id="timer-done-confirm" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
-        تایید و ثبت ✓
-      </button>
+
+      <div class="surface-sub rounded-2xl p-3.5 flex items-center gap-3.5">
+        <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-sm shrink-0 border border-[#d8f3dc] dark:border-emerald-500/30">
+          <svg class="w-full h-full" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="پیش‌نمایش آیکون مغز با تیک">
+            <defs>
+              <linearGradient id="pwaBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0c1926"/>
+                <stop offset="100%" stop-color="#102b30"/>
+              </linearGradient>
+              <linearGradient id="pwaBrain" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="28" fill="url(#pwaBg)"/>
+            <path d="M61 31 C49 27,36 34,35 46 C27 49,24 59,29 68 C25 77,31 87,42 89 C46 96,56 98,61 93 Z" fill="none" stroke="url(#pwaBrain)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M47 45 C41 47,39 54,45 57 M40 67 C45 65,51 68,50 75 M46 81 C51 80,55 83,55 87" fill="none" stroke="url(#pwaBrain)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M67 31 C79 27,92 34,93 46 C101 49,104 59,99 68 C103 77,97 87,86 89 C82 96,72 98,67 93 Z" fill="none" stroke="url(#pwaBrain)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M81 45 C87 47,89 54,83 57 M88 67 C83 65,77 68,78 75" fill="none" stroke="url(#pwaBrain)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="92" cy="90" r="20" fill="#10b981" stroke="#0c1926" stroke-width="5"/>
+            <path d="M83 90.5 L89.5 97 L102 83.5" fill="none" stroke="#061216" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-extrabold text-slate-800 dark:text-white">ردیاب کنکور وزارت بهداشت</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ابتدا لینک را در مرورگر اصلی (نه تلگرام) باز کنید.</div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <button id="btn-pwa-native-install" type="button" class="hidden w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500 dark:text-slate-950 transition">
+          📲 نصب مستقیم روی صفحه اصلی
+        </button>
+        <div class="surface-sub rounded-2xl p-3">
+          <strong class="text-[#2c628a] dark:text-sky-300">🤖 اندروید (Chrome):</strong>
+          منوی سه‌نقطه بالای صفحه ← <strong>Add to Home screen</strong> ← <strong>Add</strong>
+        </div>
+        <div class="surface-sub rounded-2xl p-3">
+          <strong class="text-[#5b3ec4] dark:text-purple-300">🍎 آیفون (Safari):</strong>
+          دکمه <strong>Share</strong> (مربع با فلش بالا در پایین صفحه) ← <strong>Add to Home Screen</strong> ← <strong>Add</strong>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- توست پیام‌های راهنما -->
-  <div id="toast-container" class="fixed top-20 left-4 z-[70] space-y-2 max-w-sm"></div>
-
-  <!-- ==================== اسکریپت اصلی و اتصال به Firebase ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- ==================== اسکریپت اصلی اپلیکیشن ==================== -->
+  <script>
+    'use strict';
 
     /* =========================================================================
-       ۱. موتور دقیق تقویم شمسی (جلالی)
-       تضمین دقت: ۱۸ آذر ۱۴۰۵ = 2026-12-09، آذر ۳۰ روز، دی ۳۰ روز، ۱۴۰۵ غیرکبیسه
+       ۱. داده‌های ثابت ۳ اپیزود و ۲۱ درس
     ========================================================================= */
+    const STORAGE_KEY = 'moh_tracker_v3_clean';
+
+    const EPISODES_DEF = [
+      {
+        id: 1,
+        title: 'اپیزود اول',
+        reminder: '⚡ یادآور: خواندن مارنات و زبان فراموش نشود',
+        lessons: [
+          { id: 'e1_1', title: '۱- آمار و روش تحقیق' },
+          { id: 'e1_2', title: '۲- جزوه نظریه های رواندرمانی آقای نیکونام، فصل چهارم، درمان فردمدار' },
+          { id: 'e1_3', title: '۳- شولتز مطالعه فصل 10، کارل راجرز' },
+          { id: 'e1_4', title: '۴- شولتز، مطالعه فصل 9، آبراهام مازلو' },
+          { id: 'e1_5', title: '۵- آمار و روش تحقیق' },
+          { id: 'e1_6', title: '۶- فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)' },
+          { id: 'e1_7', title: '۷- اختلالات شخصیت از کاپلان (+ اختیاری: کارگاه آسیب شناسی / کانال کاپلان)' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'اپیزود دوم',
+        reminder: '⚡ یادآور: خواندن مارنات و زبان فراموش نشود',
+        lessons: [
+          { id: 'e2_1', title: '۱- آمار و روش تحقیق' },
+          { id: 'e2_2', title: '۲- جزوه نظریه های رواندرمانی آقای نیکونام، فصل پنجم، درمانهای گشتالتی و تجربی' },
+          { id: 'e2_3', title: '۳- فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)' },
+          { id: 'e2_4', title: '۴- شولتز مطالعه فصل 16، هنری موری' },
+          { id: 'e2_5', title: '۵- اوتمر جزوه خانم قاسملو فصل 1 و 2' },
+          { id: 'e2_6', title: '۶- فصل اختلالات جسمانی سازی (+ اختیاری: کارگاه آسیب شناسی / کانال کاپلان)' },
+          { id: 'e2_7', title: '۷- فصل اختلالات تجزیه ای کتاب کاپلان (+ اختیاری: کارگاه آسیب شناسی / کانال کاپلان)' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'اپیزود سوم',
+        reminder: '⚡ یادآور: خواندن مارنات و زبان فراموش نشود',
+        lessons: [
+          { id: 'e3_1', title: '۱- آمار و روش تحقیق' },
+          { id: 'e3_2', title: '۲- جزوه نظریه های رواندرمانی آقای نیکونام، فصل ششم، درمان بین فردی' },
+          { id: 'e3_3', title: '۳- جزوه رشد فصل 0 و 1' },
+          { id: 'e3_4', title: '۴- فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)' },
+          { id: 'e3_5', title: '۵- جزوه نظریه های رواندرمانی آقای نیکونام، فصل هفتم، درمان مواجهه سازی' },
+          { id: 'e3_6', title: '۶- جزوه رشد فصل 2 و 3' },
+          { id: 'e3_7', title: '۷- شولتز فصل 12 و 13، نظریه تقویت و نظریه سرمشق گیری' }
+        ]
+      }
+    ];
+
     const JALALI_MONTHS = [
       'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
       'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
     ];
 
+    /* =========================================================================
+       ۲. تبدیل دقیق تقویم میلادی <-> شمسی (جلالی)
+    ========================================================================= */
+    function toEnglishDigits(str) {
+      return String(str || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
     function toPersianDigits(str) {
-      return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
     }
 
-    function isJalaliLeap(jy) {
-      // الگوریتم دقیق کبیسه‌سنجی تقویم هجری شمسی (دوره ۳۳ ساله: ۱۴۰۳ و ۱۴۰۸ کبیسه‌اند، ۱۴۰۵ خیر)
-      const r = ((jy - 474) % 2820 + 2820) % 2820 + 474;
-      return (((r + 38) * 682) % 2816) < 682;
-    }
-
-    function getJalaliMonthLength(jy, jm) {
-      if (jm <= 6) return 31;
-      if (jm <= 11) return 30;
-      return isJalaliLeap(jy) ? 30 : 29;
+    function pad2(n) {
+      return String(n).padStart(2, '0');
     }
 
     function gregorianToJalali(gy, gm, gd) {
@@ -745,911 +608,680 @@
       return { jy, jm, jd };
     }
 
-    function jalaliToDayNumber(jy, jm, jd) {
-      // تبدیل تاریخ جلالی به شماره روز متوالی برای محاسبه دقیق اختلاف و جمع روزها
-      let total = 0;
-      const baseYear = 1400;
-      if (jy >= baseYear) {
-        for (let y = baseYear; y < jy; y++) total += isJalaliLeap(y) ? 366 : 365;
-      } else {
-        for (let y = jy; y < baseYear; y++) total -= isJalaliLeap(y) ? 366 : 365;
+    function jalaliToGregorian(jy, jm, jd) {
+      let gy = (jy <= 979) ? 621 : 1600;
+      jy -= (jy <= 979) ? 0 : 979;
+      let days = (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + 78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      gy += 400 * Math.floor(days / 146097);
+      days %= 146097;
+      if (days > 36524) {
+        gy += 100 * Math.floor(--days / 36524);
+        days %= 36524;
+        if (days >= 365) days++;
       }
-      for (let m = 1; m < jm; m++) total += getJalaliMonthLength(jy, m);
-      total += jd;
-      return total;
+      gy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        gy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      let gd = days + 1;
+      const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let gm = 0;
+      for (gm = 1; gm <= 12; gm++) {
+        if (gd <= sal_a[gm]) break;
+        gd -= sal_a[gm];
+      }
+      return { gy, gm, gd };
     }
 
-    function formatJalaliISO(jy, jm, jd) {
-      return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
+    function parseJalaliStr(str) {
+      const clean = toEnglishDigits(str).trim().replace(/-/g, '/');
+      const m = clean.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return null;
+      const jy = parseInt(m[1], 10);
+      const jm = parseInt(m[2], 10);
+      const jd = parseInt(m[3], 10);
+      if (jm < 1 || jm > 12 || jd < 1 || jd > 31) return null;
+      if (jm >= 7 && jd > 30) return null;
+      return { jy, jm, jd };
     }
 
-    function parseJalaliISO(str) {
-      if (!str || typeof str !== 'string') return null;
-      const parts = str.split('/').map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return null;
-      return { jy: parts[0], jm: parts[1], jd: parts[2] };
+    function formatJalaliObj(obj) {
+      return `${obj.jy}/${pad2(obj.jm)}/${pad2(obj.jd)}`;
     }
 
-    function formatJalaliPretty(str) {
-      const p = parseJalaliISO(str);
-      if (!p) return '—';
+    function getTodayJalaliStr() {
+      const now = new Date();
+      return formatJalaliObj(gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate()));
+    }
+
+    function formatJalaliPretty(jStr) {
+      const p = parseJalaliStr(jStr);
+      if (!p) return jStr || '—';
       return `${toPersianDigits(p.jd)} ${JALALI_MONTHS[p.jm - 1]} ${toPersianDigits(p.jy)}`;
     }
 
-    function addDaysJalali(str, daysToAdd) {
-      const p = parseJalaliISO(str);
+    function addJalaliDays(jDateStr, daysToAdd) {
+      const p = parseJalaliStr(jDateStr);
       if (!p) return '';
-      let { jy, jm, jd } = p;
-      let rem = daysToAdd;
-      while (rem > 0) {
-        const mLen = getJalaliMonthLength(jy, jm);
-        if (jd + rem <= mLen) {
-          jd += rem;
-          rem = 0;
-        } else {
-          rem -= (mLen - jd + 1);
-          jd = 1;
-          jm++;
-          if (jm > 12) {
-            jm = 1;
-            jy++;
-          }
-        }
-      }
-      while (rem < 0) {
-        if (jd + rem >= 1) {
-          jd += rem;
-          rem = 0;
-        } else {
-          rem += jd;
-          jm--;
-          if (jm < 1) {
-            jm = 12;
-            jy--;
-          }
-          jd = getJalaliMonthLength(jy, jm);
-        }
-      }
-      return formatJalaliISO(jy, jm, jd);
+      const g = jalaliToGregorian(p.jy, p.jm, p.jd);
+      const dt = new Date(Date.UTC(g.gy, g.gm - 1, g.gd + daysToAdd));
+      const j = gregorianToJalali(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      return formatJalaliObj(j);
     }
 
-    function diffDaysJalali(startStr, endStr) {
-      const s = parseJalaliISO(startStr);
-      const e = parseJalaliISO(endStr);
-      if (!s || !e) return null;
-      return jalaliToDayNumber(e.jy, e.jm, e.jd) - jalaliToDayNumber(s.jy, s.jm, s.jd);
+    function diffJalaliDays(startStr, endStr) {
+      const p1 = parseJalaliStr(startStr);
+      const p2 = parseJalaliStr(endStr);
+      if (!p1 || !p2) return null;
+      const g1 = jalaliToGregorian(p1.jy, p1.jm, p1.jd);
+      const g2 = jalaliToGregorian(p2.jy, p2.jm, p2.jd);
+      const t1 = Date.UTC(g1.gy, g1.gm - 1, g1.gd);
+      const t2 = Date.UTC(g2.gy, g2.gm - 1, g2.gd);
+      return Math.round((t2 - t1) / 86400000);
     }
 
-    function getTodayJalali() {
-      const now = new Date();
-      const { jy, jm, jd } = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
-      return formatJalaliISO(jy, jm, jd);
+    function getJalaliMonthDays(jy, jm) {
+      if (jm <= 6) return 31;
+      if (jm <= 11) return 30;
+      // سال‌های ۱۴۰۵ و ۱۴۰۶ عادی هستند (اسفند ۲۹ روزه)
+      return 29;
     }
 
-    /* =========================================================================
-       ۲. داده‌های دقیق برنامه درسی (۳ اپیزود، هر کدام ۷ درس)
-    ========================================================================= */
-    const CURRICULUM = [
-      {
-        id: 'ep1',
-        title: 'اپیزود اول',
-        reminder: 'یادآور: خواندن مارنات و زبان فراموش نشود',
-        completionMessage: 'فوق‌العاده‌ای! اپیزود اول رو با اقتدار کامل کردی. این یعنی استارت تو برای رتبه برتر شدن در کنکور وزارت بهداشت کاملاً اصولی و محکم خورده!',
-        lessons: [
-          'آمار و روش تحقیق',
-          'جزوه نظریه های رواندرمانی آقای نیکونام، فصل چهارم، درمان فردمدار',
-          'شولتز مطالعه فصل 10، کارل راجرز',
-          'شولتز، مطالعه فصل 9، آبراهام مازلو',
-          'آمار و روش تحقیق',
-          'فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)',
-          'اختلالات شخصیت از کاپلان (+ اختیاری: کارگاه آسیب شناسی/کانال کاپلان)'
-        ]
-      },
-      {
-        id: 'ep2',
-        title: 'اپیزود دوم',
-        reminder: 'یادآور: خواندن مارنات و زبان فراموش نشود',
-        completionMessage: 'آفرین به این استمرار بی‌نظیر! تکمیل اپیزود دوم نشون می‌ده تو فقط اهل شروع کردن نیستی، بلکه اهل ادامه دادن و نتیجه گرفتنی. به خودت افتخار کن!',
-        lessons: [
-          'آمار و روش تحقیق',
-          'جزوه نظریه های رواندرمانی آقای نیکونام، فصل پنجم، درمانهای گشتالتی و تجربی',
-          'فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)',
-          'شولتز مطالعه فصل 16، هنری موری',
-          'اوتمر جزوه خانم قاسملو فصل 1 و 2',
-          'فصل اختلالات جسمانی سازی (+ اختیاری: کارگاه آسیب شناسی/ کانال کاپلان)',
-          'فصل اختلالات تجزیه ای کتاب کاپلان (+ اختیاری: کارگاه آسیب شناسی/ کانال کاپلان)'
-        ]
-      },
-      {
-        id: 'ep3',
-        title: 'اپیزود سوم',
-        reminder: 'یادآور: خواندن مارنات و زبان فراموش نشود',
-        completionMessage: 'شاهکار کردی! هر سه اپیزود رو با نظم و مرورهای علمی جمع کردی. تو الان چند پله از خیلی از رقیب‌هات جلوتری؛ با همین آرامش و قدرت ادامه بده!',
-        lessons: [
-          'آمار و روش تحقیق',
-          'جزوه نظریه های رواندرمانی آقای نیکونام، فصل ششم، درمان بین فردی',
-          'جزوه رشد فصل 0 و 1',
-          'فیزیولوژی (یک فصل و اگر وقت داشتید بیشتر)',
-          'جزوه نظریه های رواندرمانی آقای نیکونام، فصل هفتم، درمان مواجهه سازی',
-          'جزوه رشد فصل 2 و 3',
-          'شولتز فصل 12 و 13، نظریه تقویت و نظریه سرمشق گیری'
-        ]
+    function buildEpisodeDateSelects(epId, field, valueStr) {
+      const p = parseJalaliStr(valueStr);
+      const curY = p ? p.jy : '';
+      const curM = p ? p.jm : '';
+      const curD = p ? p.jd : '';
+      const maxD = (curY && curM) ? getJalaliMonthDays(curY, curM) : 31;
+
+      let dayOpts = '<option value="">روز</option>';
+      for (let d = 1; d <= maxD; d++) {
+        dayOpts += `<option value="${d}" ${curD === d ? 'selected' : ''}>${toPersianDigits(d)}</option>`;
       }
-    ];
 
-    /* =========================================================================
-       ۳. وضعیت (State) برنامه و ذخیره‌سازی ابری (Firestore)
-    ========================================================================= */
-    function createDefaultState() {
-      const episodes = {};
-      CURRICULUM.forEach(ep => {
-        episodes[ep.id] = {
-          startDate: '',
-          endDate: '',
-          lessons: ep.lessons.map((_, idx) => ({
-            id: `${ep.id}_l${idx + 1}`,
-            read: false,
-            studyDate: '',
-            nextDayReviewDate: '',
-            nextDayReviewed: false,
-            finalReviewed: false,
-            finalReviewMinutes: 45
-          }))
-        };
+      let monthOpts = '<option value="">ماه</option>';
+      JALALI_MONTHS.forEach((mName, idx) => {
+        const mNum = idx + 1;
+        monthOpts += `<option value="${mNum}" ${curM === mNum ? 'selected' : ''}>${mName}</option>`;
       });
+
+      const yearOpts = `
+        <option value="">سال</option>
+        <option value="1405" ${curY === 1405 ? 'selected' : ''}>۱۴۰۵</option>
+        <option value="1406" ${curY === 1406 ? 'selected' : ''}>۱۴۰۶</option>
+      `;
+
+      return `
+        <div class="grid grid-cols-3 gap-1">
+          <select data-ep-sel="${epId}" data-ep-field="${field}" data-part="day" class="px-1 py-1.5 rounded-lg text-[11px] font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#40916c] dark:focus:ring-emerald-400">${dayOpts}</select>
+          <select data-ep-sel="${epId}" data-ep-field="${field}" data-part="month" class="px-1 py-1.5 rounded-lg text-[11px] font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#40916c] dark:focus:ring-emerald-400">${monthOpts}</select>
+          <select data-ep-sel="${epId}" data-ep-field="${field}" data-part="year" class="px-1 py-1.5 rounded-lg text-[11px] font-bold surface-sub text-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#40916c] dark:focus:ring-emerald-400">${yearOpts}</select>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       ۳. امنیت متن (ضد XSS) و مدیریت وضعیت برنامه (State)
+    ========================================================================= */
+    function escapeHTML(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function createDefaultState() {
+      const lessons = {};
+      EPISODES_DEF.forEach(ep => {
+        ep.lessons.forEach(l => {
+          lessons[l.id] = {
+            done: false,
+            studyDate: '',
+            reviewDate: '',
+            reviewedTomorrow: false,
+            finalReviewDone: false,
+            finalReviewMinutes: 45
+          };
+        });
+      });
+
       return {
-        episodes,
-        english: {
-          vocabDate: '',
-          readingDate: '',
-          completedDates: []
+        version: 3,
+        theme: 'dark',
+        lastBackupAt: '',
+        episodes: {
+          1: { startDate: '', endDate: '' },
+          2: { startDate: '', endDate: '' },
+          3: { startDate: '', endDate: '' }
         },
+        lessons,
+        englishByDate: {},
         marnat: {
           mmpiTotal: 120,
           mmpiCurrent: 0,
-          mmpiYesterdayReviewedDate: '',
           rorschachTotal: 100,
           rorschachCurrent: 0,
-          rorschachYesterdayReviewedDate: ''
-        },
-        soundEnabled: true,
-        theme: 'dark'
+          mmpiReviewByDate: {},
+          rorschachReviewByDate: {}
+        }
       };
     }
 
-    const STORAGE_KEY = 'moh_tracker_state_v2';
     let state = createDefaultState();
+    let activeFilter = 'all';
+    let modalLessonId = null;
+    let modalFinalEpisodeId = null;
+    let deferredInstallPrompt = null;
 
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          state = mergeState(createDefaultState(), JSON.parse(raw));
-        }
-      } catch (e) {
-        console.warn('LocalStorage read error:', e);
-      }
-    }
+    // وضعیت تایمر سراسری
+    const timer = {
+      intervalId: null,
+      running: false,
+      remainingSec: 0,
+      label: '',
+      mode: null, // 'english' | 'final'
+      lessonId: null
+    };
 
-    function applyTheme(theme) {
-      const isDark = theme !== 'light';
-      document.documentElement.classList.toggle('dark', isDark);
-      const iconEl = document.getElementById('theme-icon');
-      const labelEl = document.getElementById('theme-label');
-      if (iconEl && labelEl) {
-        iconEl.textContent = isDark ? '☀️' : '🌙';
-        labelEl.textContent = isDark ? 'تم لایت' : 'تم دارک';
-      }
-    }
-    let activeTableFilter = 'all';
-    let db = null;
-    let currentUser = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'moh-tracker-default';
-
-    // مقداردهی Firebase در صورت موجود بودن تنظیمات محیط
-    async function initCloudStorage() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        if (currentUser && db) {
-          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tracker', 'mainState');
-          const snap = await getDoc(docRef);
-          if (snap.exists() && snap.data().payload) {
-            const loaded = JSON.parse(snap.data().payload);
-            state = mergeState(createDefaultState(), loaded);
-            renderAll();
-          }
-        }
-      } catch (err) {
-        console.error('Cloud init warning:', err);
-      }
-    }
-
-    function mergeState(base, loaded) {
-      if (!loaded || typeof loaded !== 'object') return base;
-      const merged = { ...base, ...loaded };
-      merged.episodes = { ...base.episodes };
-      CURRICULUM.forEach(ep => {
-        if (loaded.episodes && loaded.episodes[ep.id]) {
-          merged.episodes[ep.id] = {
-            ...base.episodes[ep.id],
-            ...loaded.episodes[ep.id],
-            lessons: base.episodes[ep.id].lessons.map((defL, idx) => ({
-              ...defL,
-              ...(loaded.episodes[ep.id].lessons?.[idx] || {})
-            }))
-          };
-        }
-      });
-      merged.english = { ...base.english, ...(loaded.english || {}) };
-      merged.marnat = { ...base.marnat, ...(loaded.marnat || {}) };
-      return merged;
-    }
-
-    let saveTimeout = null;
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn('LocalStorage save error:', e);
+        console.warn('localStorage save error:', e);
       }
-      const indicator = document.getElementById('save-status-indicator');
-      if (indicator) {
-        indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> در حال ذخیره...`;
+    }
+
+    function mergeValidState(raw) {
+      const def = createDefaultState();
+      if (!raw || typeof raw !== 'object') return def;
+
+      def.theme = raw.theme === 'light' ? 'light' : 'dark';
+      def.lastBackupAt = typeof raw.lastBackupAt === 'string' ? raw.lastBackupAt : '';
+
+      if (raw.episodes && typeof raw.episodes === 'object') {
+        [1, 2, 3].forEach(id => {
+          if (raw.episodes[id] && typeof raw.episodes[id] === 'object') {
+            def.episodes[id].startDate = typeof raw.episodes[id].startDate === 'string' ? raw.episodes[id].startDate : '';
+            def.episodes[id].endDate = typeof raw.episodes[id].endDate === 'string' ? raw.episodes[id].endDate : '';
+          }
+        });
       }
-      clearTimeout(saveTimeout);
-      saveTimeout = setTimeout(async () => {
-        try {
-          if (currentUser && db) {
-            const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'tracker', 'mainState');
-            await setDoc(docRef, { payload: JSON.stringify(state), updatedAt: Date.now() });
+
+      if (raw.lessons && typeof raw.lessons === 'object') {
+        Object.keys(def.lessons).forEach(lid => {
+          const item = raw.lessons[lid];
+          if (item && typeof item === 'object') {
+            def.lessons[lid] = {
+              done: Boolean(item.done),
+              studyDate: typeof item.studyDate === 'string' ? item.studyDate : '',
+              reviewDate: typeof item.reviewDate === 'string' ? item.reviewDate : '',
+              reviewedTomorrow: Boolean(item.reviewedTomorrow),
+              finalReviewDone: Boolean(item.finalReviewDone),
+              finalReviewMinutes: [30, 45, 60].includes(Number(item.finalReviewMinutes)) ? Number(item.finalReviewMinutes) : 45
+            };
           }
-          if (indicator) {
-            indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ذخیره شد ✓`;
-          }
-        } catch (err) {
-          console.error('Save error:', err);
-          if (indicator) {
-            indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ذخیره در حافظه نشست ✓`;
-          }
+        });
+      }
+
+      if (raw.englishByDate && typeof raw.englishByDate === 'object') {
+        def.englishByDate = raw.englishByDate;
+      }
+
+      if (raw.marnat && typeof raw.marnat === 'object') {
+        def.marnat.mmpiTotal = Math.max(5, Math.min(1000, Number(raw.marnat.mmpiTotal) || 120));
+        def.marnat.mmpiCurrent = Math.max(0, Math.min(def.marnat.mmpiTotal, Number(raw.marnat.mmpiCurrent) || 0));
+        def.marnat.rorschachTotal = Math.max(5, Math.min(1000, Number(raw.marnat.rorschachTotal) || 100));
+        def.marnat.rorschachCurrent = Math.max(0, Math.min(def.marnat.rorschachTotal, Number(raw.marnat.rorschachCurrent) || 0));
+        if (raw.marnat.mmpiReviewByDate && typeof raw.marnat.mmpiReviewByDate === 'object') {
+          def.marnat.mmpiReviewByDate = raw.marnat.mmpiReviewByDate;
         }
-      }, 300);
+        if (raw.marnat.rorschachReviewByDate && typeof raw.marnat.rorschachReviewByDate === 'object') {
+          def.marnat.rorschachReviewByDate = raw.marnat.rorschachReviewByDate;
+        }
+      }
+
+      return def;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = mergeValidState(JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+        state = createDefaultState();
+      }
     }
 
     /* =========================================================================
-       ۴. سیستم صدا (Web Audio API) و نوتیفیکیشن مرورگر
+       ۴. توست، صدا و نوتیفیکیشن تایمر
     ========================================================================= */
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = type === 'error'
+        ? 'bg-[#ffe0eb] text-[#a33b62] border-[#f4b6cc] dark:bg-rose-950/90 dark:text-rose-200 dark:border-rose-700'
+        : 'bg-[#d8f3dc] text-[#286649] border-[#a7e0b2] dark:bg-emerald-950/95 dark:text-emerald-200 dark:border-emerald-700';
+
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-xs sm:text-sm font-bold shadow-lg text-center animate-pop ${styles}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
     function playChime() {
-      if (!state.soundEnabled) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
-        notes.forEach((freq, i) => {
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.16 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.45);
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.16);
-          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+          osc.start(ctx.currentTime + idx * 0.18);
+          osc.stop(ctx.currentTime + idx * 0.18 + 0.46);
         });
       } catch (e) {
-        console.warn('Audio playback skipped:', e);
+        console.warn('Audio chime skipped:', e);
       }
     }
 
     function sendBrowserNotification(title, body) {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
           new Notification(title, { body });
-        } catch (e) {
-          console.warn('Notification error:', e);
         }
+      } catch (e) {
+        console.warn('Notification skipped:', e);
       }
     }
 
-    function updateNotifButtonUI() {
-      const btn = document.getElementById('btn-enable-notif');
-      const txt = document.getElementById('notif-btn-text');
+    function updateNotifUI() {
+      const label = document.getElementById('notif-label');
       if (!('Notification' in window)) {
-        txt.textContent = 'اعلان پشتیبانی نمی‌شود';
+        label.textContent = 'اعلان (غیرفعال)';
         return;
       }
       if (Notification.permission === 'granted') {
-        txt.textContent = 'اعلان تایمر فعال ✓';
-        btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition';
+        label.textContent = 'اعلان فعال ✓';
       } else if (Notification.permission === 'denied') {
-        txt.textContent = 'اعلان مسدود است';
-        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition';
+        label.textContent = 'اعلان مسدود';
       } else {
-        txt.textContent = 'فعال‌سازی اعلان تایمر';
+        label.textContent = 'اعلان تایمر';
       }
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const colors = {
-        success: 'border-emerald-500/50 bg-[#0d131d]/95 text-emerald-300',
-        warning: 'border-amber-500/50 bg-[#0d131d]/95 text-amber-300',
-        info: 'border-cyan-500/50 bg-[#0d131d]/95 text-cyan-200'
-      };
-      el.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold animate-pop-in ${colors[type] || colors.info}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.3s';
-        setTimeout(() => el.remove(), 300);
-      }, 3600);
     }
 
     /* =========================================================================
-       ۵. موتور تایمر دقیق مبتنی بر Date.now() (مقاوم در برابر پس‌زمینه شدن تب)
+       ۵. تم (دارک / لایت پاستلی) و آیکون Apple Touch
     ========================================================================= */
-    let activeTimer = {
-      type: null, // 'english' | 'finalReview'
-      epId: null,
-      lessonIdx: null,
-      label: '',
-      totalSeconds: 0,
-      remainingSeconds: 0,
-      endTimestamp: null,
-      paused: false,
-      intervalId: null
-    };
-
-    function formatClock(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('meta-theme-color').setAttribute('content', isDark ? '#0a0e14' : '#ffffff');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'پاستلی' : 'دارک';
     }
 
-    function startCountdown({ type, epId = null, lessonIdx = null, label, minutes }) {
-      stopCountdown(false);
-      activeTimer.type = type;
-      activeTimer.epId = epId;
-      activeTimer.lessonIdx = lessonIdx;
-      activeTimer.label = label;
-      activeTimer.totalSeconds = minutes * 60;
-      activeTimer.remainingSeconds = minutes * 60;
-      activeTimer.endTimestamp = Date.now() + activeTimer.remainingSeconds * 1000;
-      activeTimer.paused = false;
+    function generateAppleTouchIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        if (!ctx) return;
+        const s = 180 / 128;
+        ctx.scale(s, s);
 
-      document.getElementById('sticky-timer-bar').classList.remove('hidden');
-      document.getElementById('sticky-timer-label').textContent = label;
-      document.getElementById('sticky-timer-toggle').textContent = 'توقف';
+        const bg = ctx.createLinearGradient(0, 0, 128, 128);
+        bg.addColorStop(0, '#0c1926');
+        bg.addColorStop(1, '#102b30');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 128, 128);
 
-      if (type === 'english') {
-        document.getElementById('eng-timer-start').classList.add('hidden');
-        document.getElementById('eng-timer-pause').classList.remove('hidden');
+        const br = ctx.createLinearGradient(25, 25, 100, 100);
+        br.addColorStop(0, '#34d399');
+        br.addColorStop(1, '#38bdf8');
+        ctx.strokeStyle = br;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.lineWidth = 5.2;
+        ctx.beginPath();
+        ctx.moveTo(61, 31);
+        ctx.bezierCurveTo(49, 27, 36, 34, 35, 46);
+        ctx.bezierCurveTo(27, 49, 24, 59, 29, 68);
+        ctx.bezierCurveTo(25, 77, 31, 87, 42, 89);
+        ctx.bezierCurveTo(46, 96, 56, 98, 61, 93);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(67, 31);
+        ctx.bezierCurveTo(79, 27, 92, 34, 93, 46);
+        ctx.bezierCurveTo(101, 49, 104, 59, 99, 68);
+        ctx.bezierCurveTo(103, 77, 97, 87, 86, 89);
+        ctx.bezierCurveTo(82, 96, 72, 98, 67, 93);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = '#10b981';
+        ctx.strokeStyle = '#0c1926';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(92, 90, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#061216';
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.moveTo(83, 90.5);
+        ctx.lineTo(89.5, 97);
+        ctx.lineTo(102, 83.5);
+        ctx.stroke();
+
+        document.getElementById('apple-touch-icon').href = c.toDataURL('image/png');
+      } catch (e) {
+        console.warn('Apple touch icon skipped:', e);
       }
-
-      tickTimer();
-      activeTimer.intervalId = setInterval(tickTimer, 500);
-      showToast(`تایمر «${label}» برای ${toPersianDigits(minutes)} دقیقه شروع شد.`, 'info');
-    }
-
-    function tickTimer() {
-      if (activeTimer.paused || !activeTimer.endTimestamp) return;
-      const rem = (activeTimer.endTimestamp - Date.now()) / 1000;
-      activeTimer.remainingSeconds = Math.max(0, rem);
-      const clockStr = formatClock(activeTimer.remainingSeconds);
-
-      document.getElementById('sticky-timer-clock').textContent = clockStr;
-      if (activeTimer.type === 'english') {
-        document.getElementById('eng-timer-display').textContent = clockStr;
-      }
-
-      if (activeTimer.remainingSeconds <= 0) {
-        completeActiveTimer();
-      }
-    }
-
-    function togglePauseCountdown() {
-      if (!activeTimer.type) return;
-      if (!activeTimer.paused) {
-        activeTimer.paused = true;
-        activeTimer.remainingSeconds = Math.max(0, (activeTimer.endTimestamp - Date.now()) / 1000);
-        document.getElementById('sticky-timer-toggle').textContent = 'ادامه';
-        if (activeTimer.type === 'english') {
-          document.getElementById('eng-timer-pause').textContent = 'ادامه';
-        }
-      } else {
-        activeTimer.paused = false;
-        activeTimer.endTimestamp = Date.now() + activeTimer.remainingSeconds * 1000;
-        document.getElementById('sticky-timer-toggle').textContent = 'توقف';
-        if (activeTimer.type === 'english') {
-          document.getElementById('eng-timer-pause').textContent = 'توقف';
-        }
-      }
-    }
-
-    function stopCountdown(resetEnglishUI = true) {
-      clearInterval(activeTimer.intervalId);
-      const prevType = activeTimer.type;
-      activeTimer = {
-        type: null, epId: null, lessonIdx: null, label: '',
-        totalSeconds: 0, remainingSeconds: 0, endTimestamp: null, paused: false, intervalId: null
-      };
-      document.getElementById('sticky-timer-bar').classList.add('hidden');
-      if (resetEnglishUI && prevType === 'english') {
-        document.getElementById('eng-timer-display').textContent = '60:00';
-        document.getElementById('eng-timer-start').classList.remove('hidden');
-        document.getElementById('eng-timer-pause').classList.add('hidden');
-        document.getElementById('eng-timer-pause').textContent = 'توقف';
-      }
-    }
-
-    let pendingTimerCompletion = null;
-    function completeActiveTimer() {
-      const finished = { ...activeTimer };
-      stopCountdown(true);
-      playChime();
-
-      const title = finished.type === 'english'
-        ? 'یک ساعت زبان انگلیسی تکمیل شد!'
-        : `مرور نهایی «${finished.label}» به پایان رسید!`;
-      const body = 'آفرین به این تمرکز و پشتکار! روی «تایید و ثبت» بزن تا در کارنامه امروزت ثبت شود.';
-
-      sendBrowserNotification(title, body);
-      pendingTimerCompletion = finished;
-
-      document.getElementById('timer-done-title').textContent = title;
-      document.getElementById('timer-done-body').textContent = body;
-      document.getElementById('timer-done-modal').classList.remove('hidden');
     }
 
     /* =========================================================================
-       ۶. مودال انتخاب تاریخ شمسی (Jalali Date Picker)
+       ۶. منطق پیش‌بینی ۸ روزه و پیام‌های انگیزشی اپیزودها
     ========================================================================= */
-    let jalaliPickerCallback = null;
-
-    function openJalaliPicker({ title, subtitle = '', initialDate = '', onConfirm }) {
-      jalaliPickerCallback = onConfirm;
-      document.getElementById('jalali-modal-title').textContent = title;
-      document.getElementById('jalali-modal-subtitle').textContent = subtitle;
-
-      const today = parseJalaliISO(getTodayJalali());
-      const init = parseJalaliISO(initialDate) || today;
-
-      const yearSel = document.getElementById('jp-year');
-      const monthSel = document.getElementById('jp-month');
-      yearSel.innerHTML = '';
-      for (let y = 1404; y <= 1408; y++) {
-        const opt = document.createElement('option');
-        opt.value = y;
-        opt.textContent = toPersianDigits(y);
-        if (y === init.jy) opt.selected = true;
-        yearSel.appendChild(opt);
-      }
-
-      monthSel.innerHTML = '';
-      JALALI_MONTHS.forEach((mName, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx + 1;
-        opt.textContent = mName;
-        if (idx + 1 === init.jm) opt.selected = true;
-        monthSel.appendChild(opt);
+    function getEpisodeStats(epDef) {
+      let doneCount = 0;
+      let finalDoneCount = 0;
+      epDef.lessons.forEach(l => {
+        const st = state.lessons[l.id];
+        if (st.done) doneCount++;
+        if (st.finalReviewDone) finalDoneCount++;
       });
-
-      populateJalaliDays(init.jy, init.jm, init.jd);
-      document.getElementById('jalali-modal').classList.remove('hidden');
+      const total = epDef.lessons.length;
+      const percent = Math.round((doneCount / total) * 100);
+      return { doneCount, finalDoneCount, total, percent, allDone: doneCount === total };
     }
 
-    function populateJalaliDays(jy, jm, selectedDay = 1) {
-      const daySel = document.getElementById('jp-day');
-      const maxD = getJalaliMonthLength(jy, jm);
-      const validDay = Math.min(selectedDay, maxD);
-      daySel.innerHTML = '';
-      for (let d = 1; d <= maxD; d++) {
-        const opt = document.createElement('option');
-        opt.value = d;
-        opt.textContent = toPersianDigits(d);
-        if (d === validDay) opt.selected = true;
-        daySel.appendChild(opt);
-      }
+    function getMotivationMessage(percent, doneCount) {
+      if (percent === 100) return '🎉 فوق‌العاده بود! تمام درس‌های این اپیزود را کامل کردی؛ حالا با آرامش مرور جامع را انجام بده!';
+      if (percent >= 70) return '🔥 عالی پیش رفتی! فقط یک قدم دیگر تا تکمیل این اپیزود مانده، ادامه بده!';
+      if (percent >= 40) return '🌱 ریتم مطالعه‌ات خیلی خوب است؛ همین پیوستگی تو را به رتبه برتر می‌رساند.';
+      if (doneCount > 0) return '✨ شروع پرانرژی‌ای داشتی! هر تیک، یک قدم واقعی به سمت قبولی ارشد است.';
+      return 'برای شروع آماده‌ای؟ اولین تیک را بزن تا مسیرت آغاز شود.';
     }
 
-    /* =========================================================================
-       ۷. محاسبه پیشرفت و پیش‌بینی هوشمند ۸ روزه هر اپیزود
-    ========================================================================= */
-    function getEpisodeStats(epId) {
-      const epState = state.episodes[epId];
-      const lessons = epState.lessons;
-      const readCount = lessons.filter(l => l.read).length;
-      const nextDayCount = lessons.filter(l => l.nextDayReviewed).length;
-      const finalCount = lessons.filter(l => l.finalReviewed).length;
+    function getPacePrediction(epId, stats) {
+      const epDates = state.episodes[epId];
+      const start = parseJalaliStr(epDates.startDate);
+      const end = parseJalaliStr(epDates.endDate);
+      const today = getTodayJalaliStr();
 
-      // وزن‌دهی نوار پیشرفت: ۷ خواندن (۶۰٪) + ۷ مرور فردا (۲۰٪) + ۷ مرور نهایی (۲۰٪)
-      const pct = Math.round(((readCount / 7) * 60) + ((nextDayCount / 7) * 20) + ((finalCount / 7) * 20));
-      const allRead = readCount === 7;
-      const allDone = readCount === 7 && finalCount === 7;
-
-      return { readCount, nextDayCount, finalCount, pct, allRead, allDone };
-    }
-
-    function getEpisodeForecast(epId) {
-      const epState = state.episodes[epId];
-      const stats = getEpisodeStats(epId);
-      const today = getTodayJalali();
-
-      if (!epState.startDate) {
-        return {
-          badge: 'تنظیم نشده',
-          color: 'slate',
-          text: 'تاریخ شروع اپیزود را وارد کن تا پیش‌بینی هوشمند ۸ روزه برایت فعال شود.'
-        };
+      if (!start) {
+        return { text: 'تاریخ شروع اپیزود را وارد کن تا سرعتت نسبت به استاندارد ۸ روزه بررسی شود.', tone: 'neutral' };
       }
 
-      const targetEnd = addDaysJalali(epState.startDate, 7); // بازه ۸ روزه شامل روز شروع
-
-      // اگر تاریخ پایان وارد شده یا اپیزود تمام شده
-      if (epState.endDate) {
-        const duration = diffDaysJalali(epState.startDate, epState.endDate) + 1;
+      if (end) {
+        const duration = diffJalaliDays(epDates.startDate, epDates.endDate) + 1;
         if (duration <= 0) {
-          return { badge: 'تاریخ نامعتبر', color: 'rose', text: 'تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد.' };
+          return { text: 'تاریخ پایان نباید قبل از تاریخ شروع باشد.', tone: 'warn' };
         }
-        if (duration <= 8) {
-          return {
-            badge: `عالی! (${toPersianDigits(duration)} روز)`,
-            color: 'emerald',
-            text: `آفرین! اپیزود را در بازه طلایی ۸ روزه جمع کردی! این نظم تو را مستقیم به رتبه برتر می‌رساند.`
-          };
-        } else {
-          return {
-            badge: `تکمیل در ${toPersianDigits(duration)} روز`,
-            color: 'cyan',
-            text: `خسته نباشی! مهم اینه که تا آخرش اومدی. در اپیزود بعدی با تمرکز بیشتر، رکورد ۸ روزه رو می‌زنی!`
-          };
+        if (stats.allDone) {
+          if (duration <= 8) {
+            return { text: `🏆 آفرین! این اپیزود را در ${toPersianDigits(duration)} روز (در محدوده استاندارد ۸ روزه) تمام کردی!`, tone: 'good' };
+          }
+          return { text: `👏 خسته نباشی! اپیزود در ${toPersianDigits(duration)} روز تمام شد؛ مهم تسلط و استمرار توست.`, tone: 'info' };
         }
+        return { text: `بازه ثبت‌شده ${toPersianDigits(duration)} روز است؛ ${toPersianDigits(stats.total - stats.doneCount)} درس باقی مانده.`, tone: 'info' };
       }
 
-      // محاسبه در حین انجام اپیزود
-      const elapsed = diffDaysJalali(epState.startDate, today) + 1;
+      const elapsed = diffJalaliDays(epDates.startDate, today) + 1;
       if (elapsed <= 0) {
-        return {
-          badge: 'شروع در آینده',
-          color: 'cyan',
-          text: `تاریخ هدف پایان ۸ روزه: ${formatJalaliPretty(targetEnd)}. آماده یک شروع پرقدرت باش!`
-        };
+        return { text: 'تاریخ شروع برای روزهای آینده تنظیم شده؛ با انرژی آماده شو!', tone: 'info' };
+      }
+      if (stats.allDone) {
+        if (elapsed <= 8) {
+          return { text: `🌟 عالیه! تا روز ${toPersianDigits(elapsed)} همه درس‌ها تمام شد. تاریخ پایان را هم ثبت کن!`, tone: 'good' };
+        }
+        return { text: `👏 تمام درس‌ها خوانده شد! حالا مرور انتهای اپیزود را تکمیل کن.`, tone: 'info' };
       }
 
-      const expectedRead = Math.min(7, elapsed);
-      if (stats.allDone && elapsed <= 8) {
-        return {
-          badge: 'قهرمان ۸ روزه! 🏆',
-          color: 'emerald',
-          text: `آفرین! تمام درس‌ها و مرور نهایی را در بازه استاندارد ۸ روزه تمام کردی!`
-        };
+      const expectedLessons = Math.min(7, elapsed);
+      if (stats.doneCount >= expectedLessons && elapsed <= 8) {
+        return { text: `🚀 روی برنامه ۸ روزه هستی! روز ${toPersianDigits(elapsed)} از ۸ و ${toPersianDigits(stats.doneCount)} درس تکمیل شده.`, tone: 'good' };
       }
-
-      if (stats.readCount > expectedRead) {
-        return {
-          badge: 'جلوتر از برنامه 🚀',
-          color: 'emerald',
-          text: `عالی و جلوتر از برنامه! تا الان ${toPersianDigits(stats.readCount)} درس خواندی (هدف پایان: ${formatJalaliPretty(targetEnd)}).`
-        };
-      } else if (stats.readCount === expectedRead) {
-        return {
-          badge: 'روی ریل استاندارد ✓',
-          color: 'cyan',
-          text: `دقیقاً روی ریل استاندارد ۸ روزه هستی! (هدف پایان: ${formatJalaliPretty(targetEnd)}). عالی ادامه بده.`
-        };
-      } else {
-        const behind = expectedRead - stats.readCount;
-        return {
-          badge: `${toPersianDigits(behind)} درس عقب‌تر`,
-          color: 'amber',
-          text: `کمی عقب افتادی، اما اصلاً نگران نباش! با یک برنامه‌ریزی متمرکز امروز و فردا خیلی راحت جبران می‌شه. تو می‌تونی!`
-        };
+      if (elapsed > 8) {
+        return { text: `💛 روز ${toPersianDigits(elapsed)} از شروع گذشته؛ نگران نباش، با تمرکز روی ${toPersianDigits(stats.total - stats.doneCount)} درس باقی‌مانده سریع جبران می‌کنی.`, tone: 'warn' };
       }
+      return { text: `💪 روز ${toPersianDigits(elapsed)} از ۸ هستی؛ کمی سرعتت را بیشتر کنی دقیقاً سر وقت تمام می‌شود.`, tone: 'info' };
     }
 
     /* =========================================================================
-       ۸. رندر رابط کاربری (Render Functions)
+       ۷. رندر بخش‌های مختلف صفحه
     ========================================================================= */
-    function renderAll() {
-      const today = getTodayJalali();
-      document.getElementById('today-jalali-display').textContent = `امروز: ${formatJalaliPretty(today)}`;
+    function renderTodayReviews() {
+      const today = getTodayJalaliStr();
+      const dueList = [];
 
-      renderOverallProgress();
-      renderDueTodayBanner();
-      renderEpisodesGrid();
-      renderStudyTable();
-      renderEnglishCard();
-      renderMarnatCard();
-      updateSoundIcon();
-      applyTheme(state.theme || 'dark');
-    }
-
-    function renderOverallProgress() {
-      let sum = 0;
-      CURRICULUM.forEach(ep => { sum += getEpisodeStats(ep.id).pct; });
-      const overall = Math.round(sum / CURRICULUM.length);
-      document.getElementById('overall-progress-text').textContent = `${toPersianDigits(overall)}٪`;
-    }
-
-    function renderDueTodayBanner() {
-      const today = getTodayJalali();
-      const dueItems = [];
-
-      CURRICULUM.forEach(ep => {
-        state.episodes[ep.id].lessons.forEach((l, idx) => {
-          if (l.read && l.nextDayReviewDate && !l.nextDayReviewed) {
-            const diff = diffDaysJalali(l.nextDayReviewDate, today);
+      EPISODES_DEF.forEach(ep => {
+        ep.lessons.forEach(l => {
+          const st = state.lessons[l.id];
+          if (st.done && st.reviewDate && !st.reviewedTomorrow) {
+            const diff = diffJalaliDays(st.reviewDate, today);
             if (diff !== null && diff >= 0) {
-              dueItems.push({
-                epId: ep.id,
-                epTitle: ep.title,
-                lessonIdx: idx,
-                lessonName: ep.lessons[idx],
-                reviewDate: l.nextDayReviewDate,
-                isOverdue: diff > 0
-              });
+              dueList.push({ lesson: l, episodeTitle: ep.title, reviewDate: st.reviewDate, isOverdue: diff > 0 });
             }
           }
         });
       });
 
-      const banner = document.getElementById('due-today-banner');
-      const list = document.getElementById('due-today-list');
-      const countEl = document.getElementById('due-today-count');
+      const banner = document.getElementById('today-reviews-banner');
+      const countEl = document.getElementById('today-reviews-count');
+      const listEl = document.getElementById('today-reviews-list');
 
-      if (dueItems.length === 0) {
+      if (dueList.length === 0) {
         banner.classList.add('hidden');
         return;
       }
 
       banner.classList.remove('hidden');
-      countEl.textContent = `${toPersianDigits(dueItems.length)} درس`;
-      list.innerHTML = dueItems.map(item => `
-        <div class="p-3 rounded-2xl bg-[#080d15]/90 border ${item.isOverdue ? 'border-rose-500/40' : 'border-amber-500/30'} flex items-center justify-between gap-2.5">
+      countEl.textContent = toPersianDigits(dueList.length);
+      listEl.innerHTML = dueList.map(item => `
+        <div class="surface-sub rounded-2xl p-3 flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-100 truncate">${item.lessonName}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
-              <span>${item.epTitle}</span>
-              <span>•</span>
-              <span class="${item.isOverdue ? 'text-rose-400' : 'text-amber-300'}">${item.isOverdue ? 'معوقه از ' : 'موعد: '}${formatJalaliPretty(item.reviewDate)}</span>
+            <div class="text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHTML(item.lesson.title)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              ${escapeHTML(item.episodeTitle)} • موعد مرور: ${escapeHTML(toPersianDigits(item.reviewDate))}
+              ${item.isOverdue ? '<span class="text-[#a33b62] dark:text-rose-400 font-bold">(عقب‌افتاده)</span>' : ''}
             </div>
           </div>
-          <button data-quick-review="${item.epId}|${item.lessonIdx}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition">
+          <button type="button" data-mark-reviewed="${item.lesson.id}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] hover:bg-[#c5ebd0] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 transition">
             مرور شد ✓
           </button>
         </div>
       `).join('');
-
-      list.querySelectorAll('[data-quick-review]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId, idxStr] = btn.getAttribute('data-quick-review').split('|');
-          state.episodes[epId].lessons[Number(idxStr)].nextDayReviewed = true;
-          saveState();
-          renderAll();
-          showToast('مرور ۲۴ ساعته با موفقیت ثبت شد! 👏', 'success');
-        });
-      });
     }
 
-    function renderEpisodesGrid() {
+    function renderEpisodes() {
       const grid = document.getElementById('episodes-grid');
-      grid.innerHTML = CURRICULUM.map(ep => {
-        const epState = state.episodes[ep.id];
-        const stats = getEpisodeStats(ep.id);
-        const forecast = getEpisodeForecast(ep.id);
+      let totalDoneAll = 0;
 
-        const badgeColors = {
-          emerald: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
-          cyan: 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300',
-          amber: 'bg-amber-500/15 border-amber-500/40 text-amber-300',
-          rose: 'bg-rose-500/15 border-rose-500/40 text-rose-300',
-          slate: 'bg-slate-800 border-slate-700 text-slate-400'
-        };
+      grid.innerHTML = EPISODES_DEF.map(ep => {
+        const stats = getEpisodeStats(ep);
+        totalDoneAll += stats.doneCount;
+        const epDates = state.episodes[ep.id];
+        const pred = getPacePrediction(ep.id, stats);
+        const motivation = getMotivationMessage(stats.percent, stats.doneCount);
+
+        const predClass = pred.tone === 'good'
+          ? 'bg-[#d8f3dc]/70 text-[#286649] dark:bg-emerald-500/15 dark:text-emerald-300'
+          : pred.tone === 'warn'
+            ? 'bg-[#ffe0eb]/70 text-[#a33b62] dark:bg-amber-500/15 dark:text-amber-300'
+            : 'bg-[#dbeeff]/70 text-[#2c628a] dark:bg-sky-500/15 dark:text-sky-300';
+
+        const lessonsHTML = ep.lessons.map(l => {
+          const st = state.lessons[l.id];
+          return `
+            <button type="button" data-open-lesson="${l.id}" class="w-full text-right p-2 rounded-xl surface-sub hover:border-[#40916c] dark:hover:border-emerald-500/50 transition flex items-start gap-2">
+              <span class="mt-0.5 w-4 h-4 rounded-md shrink-0 flex items-center justify-center text-[10px] font-bold ${st.done ? 'bg-[#40916c] text-white dark:bg-emerald-500 dark:text-slate-950' : 'border border-slate-300 dark:border-slate-600'}">
+                ${st.done ? '✓' : ''}
+              </span>
+              <span class="text-xs leading-relaxed ${st.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200 font-medium'}">
+                ${escapeHTML(l.title)}
+              </span>
+            </button>
+          `;
+        }).join('');
 
         return `
-          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 ${stats.pct === 100 ? 'border-emerald-500/60 emerald-glow' : ''}">
-            <div class="space-y-4">
-              <!-- هدر کارت اپیزود -->
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-lg font-extrabold text-white">${ep.title}</h3>
-                  ${ep.reminder ? `<div class="text-[11px] text-amber-300/90 mt-1 flex items-center gap-1"><span>⚡</span>${ep.reminder}</div>` : ''}
-                </div>
-                <span class="px-2.5 py-1 rounded-xl border text-[11px] font-bold shrink-0 ${badgeColors[forecast.color]}">
-                  ${forecast.badge}
+          <article class="surface-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-800 dark:text-white">${escapeHTML(ep.title)}</h3>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-[#ede4ff] text-[#5b3ec4] dark:bg-slate-800 dark:text-emerald-300">
+                  ${toPersianDigits(stats.doneCount)} / ${toPersianDigits(stats.total)} (${toPersianDigits(stats.percent)}٪)
                 </span>
               </div>
 
+              <!-- برچسب یادآور مارنات و زبان -->
+              <div class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-[#ffe0eb]/70 text-[#a33b62] dark:bg-amber-500/10 dark:text-amber-300 border border-[#ffd0e1] dark:border-amber-500/20">
+                ${escapeHTML(ep.reminder)}
+              </div>
+
               <!-- نوار پیشرفت -->
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-400">پیشرفت اپیزود (${toPersianDigits(stats.readCount)} از ۷ درس خوانده شده)</span>
-                  <span class="font-extrabold text-emerald-400">${toPersianDigits(stats.pct)}٪</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#06090e] rounded-full overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-l from-emerald-400 to-cyan-500 rounded-full transition-all duration-500" style="width: ${stats.pct}%"></div>
-                </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-[#40916c] dark:bg-emerald-400 transition-all duration-300" style="width: ${stats.percent}%"></div>
               </div>
 
-              <!-- پیام تشویقی تکمیل ۱۰۰٪ اپیزود -->
-              ${stats.pct === 100 ? `
-                <div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs leading-relaxed animate-pulse-soft">
-                  🌟 ${ep.completionMessage}
-                </div>
-              ` : ''}
+              <!-- پیام انگیزشی -->
+              <div class="text-xs leading-relaxed p-2.5 rounded-2xl bg-[#d8f3dc]/50 text-[#286649] dark:bg-emerald-500/10 dark:text-emerald-200 font-medium">
+                ${escapeHTML(motivation)}
+              </div>
 
-              <!-- تاریخ شروع و پایان اپیزود -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <button data-ep-date="${ep.id}|startDate" class="p-2.5 rounded-2xl bg-[#080d15] hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-right transition">
-                  <div class="text-[10px] text-slate-400">تاریخ شروع اپیزود</div>
-                  <div class="text-xs font-bold ${epState.startDate ? 'text-cyan-300' : 'text-slate-500'} mt-0.5">
-                    ${epState.startDate ? formatJalaliPretty(epState.startDate) : 'انتخاب تاریخ...'}
+              <!-- تاریخ شروع و پایان اپیزود (لیست کشویی شمسی) -->
+              <div class="space-y-2.5 text-xs">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تاریخ شروع اپیزود</label>
+                    <button type="button" data-ep-today="${ep.id}" data-ep-field="startDate" class="text-[10px] font-bold text-[#4a90c2] dark:text-sky-400 hover:underline">انتخاب امروز</button>
                   </div>
-                </button>
-                <button data-ep-date="${ep.id}|endDate" class="p-2.5 rounded-2xl bg-[#080d15] hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-right transition">
-                  <div class="text-[10px] text-slate-400">تاریخ پایان اپیزود</div>
-                  <div class="text-xs font-bold ${epState.endDate ? 'text-emerald-300' : 'text-slate-500'} mt-0.5">
-                    ${epState.endDate ? formatJalaliPretty(epState.endDate) : 'انتخاب تاریخ...'}
+                  ${buildEpisodeDateSelects(ep.id, 'startDate', epDates.startDate)}
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تاریخ پایان اپیزود</label>
+                    <button type="button" data-ep-today="${ep.id}" data-ep-field="endDate" class="text-[10px] font-bold text-[#4a90c2] dark:text-sky-400 hover:underline">انتخاب امروز</button>
                   </div>
-                </button>
+                  ${buildEpisodeDateSelects(ep.id, 'endDate', epDates.endDate)}
+                </div>
               </div>
 
-              <!-- پیش‌بینی و دلگرمی -->
-              <div class="p-3 rounded-2xl bg-[#080d15] border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
-                ${forecast.text}
+              <!-- باکس پیش‌بینی هوشمند ۸ روزه -->
+              <div class="p-2.5 rounded-2xl text-[11px] font-semibold leading-relaxed ${predClass}">
+                ${escapeHTML(pred.text)}
               </div>
 
-              <!-- لیست ۷ درس اپیزود -->
-              <div class="space-y-1.5 max-h-56 overflow-y-auto pl-1">
-                ${ep.lessons.map((lName, idx) => {
-                  const lState = epState.lessons[idx];
-                  return `
-                    <button data-toggle-lesson="${ep.id}|${idx}" class="w-full text-right p-2 rounded-xl border transition flex items-start gap-2 ${lState.read ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' : 'bg-[#080d15]/60 border-slate-800/70 hover:border-slate-700 text-slate-300'}">
-                      <span class="w-4 h-4 mt-0.5 rounded-md flex items-center justify-center shrink-0 text-[10px] font-bold ${lState.read ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">
-                        ${lState.read ? '✓' : toPersianDigits(idx + 1)}
-                      </span>
-                      <span class="text-xs leading-snug ${lState.read ? 'line-through opacity-85' : ''}">${lName}</span>
-                    </button>
-                  `;
-                }).join('')}
+              <!-- چک‌لیست ۷ درس -->
+              <div class="space-y-1.5 pt-1">
+                ${lessonsHTML}
               </div>
             </div>
 
             <!-- دکمه مرور انتهای اپیزود -->
-            <div class="pt-2 border-t border-slate-800/80">
-              ${stats.allRead ? `
-                <button data-open-final-review="${ep.id}" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg transition">
-                  <span>✨ مرور انتهای اپیزود (${toPersianDigits(stats.finalCount)}/۷ تکمیل)</span>
-                </button>
-              ` : `
-                <div class="w-full py-2.5 px-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-slate-500 text-xs font-semibold flex items-center justify-center gap-2 cursor-not-allowed">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                  <span>مرور انتهای اپیزود (پس از خواندن هر ۷ درس باز می‌شود)</span>
-                </div>
-              `}
-            </div>
-          </div>
+            <button type="button" data-open-final="${ep.id}" ${stats.allDone ? '' : 'disabled'} class="w-full py-2.5 rounded-2xl text-xs font-extrabold transition ${
+              stats.allDone
+                ? 'bg-[#ede4ff] text-[#5b3ec4] hover:bg-[#e1d4ff] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 cursor-pointer'
+                : 'bg-slate-100 text-slate-400 dark:bg-slate-800/70 dark:text-slate-500 cursor-not-allowed'
+            }">
+              ${stats.allDone
+                ? `🎯 مرور انتهای اپیزود (${toPersianDigits(stats.finalDoneCount)} از ۷ انجام شده)`
+                : '🔒 مرور انتهای اپیزود (پس از تکمیل ۷ درس)'}
+            </button>
+          </article>
         `;
       }).join('');
 
-      // رویدادهای کارت‌ها
-      grid.querySelectorAll('[data-ep-date]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId, field] = btn.getAttribute('data-ep-date').split('|');
-          const epObj = CURRICULUM.find(e => e.id === epId);
-          openJalaliPicker({
-            title: field === 'startDate' ? `تاریخ شروع ${epObj.title}` : `تاریخ پایان ${epObj.title}`,
-            subtitle: 'تاریخ دقیق شمسی را انتخاب کنید.',
-            initialDate: state.episodes[epId][field],
-            onConfirm: (dateStr) => {
-              state.episodes[epId][field] = dateStr;
-              saveState();
-              renderAll();
-            }
-          });
-        });
-      });
-
-      grid.querySelectorAll('[data-toggle-lesson]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId, idxStr] = btn.getAttribute('data-toggle-lesson').split('|');
-          handleLessonClick(epId, Number(idxStr));
-        });
-      });
-
-      grid.querySelectorAll('[data-open-final-review]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openFinalReviewModal(btn.getAttribute('data-open-final-review'));
-        });
-      });
+      const overallPct = Math.round((totalDoneAll / 21) * 100);
+      document.getElementById('overall-progress-pill').textContent =
+        `پیشرفت کل: ${toPersianDigits(totalDoneAll)} از ۲۱ درس (${toPersianDigits(overallPct)}٪)`;
     }
 
-    function renderStudyTable() {
+    function renderTable() {
+      // استایل تب‌های فیلتر
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === activeFilter;
+        btn.className = `filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          isActive
+            ? 'bg-[#40916c] text-white dark:bg-emerald-500 dark:text-slate-950'
+            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+        }`;
+      });
+
       const tbody = document.getElementById('study-table-body');
       const rows = [];
 
-      CURRICULUM.forEach(ep => {
-        if (activeTableFilter !== 'all' && activeTableFilter !== ep.id) return;
-        const epStats = getEpisodeStats(ep.id);
+      EPISODES_DEF.forEach(ep => {
+        if (activeFilter !== 'all' && String(ep.id) !== activeFilter) return;
+        const epStats = getEpisodeStats(ep);
 
-        ep.lessons.forEach((lName, idx) => {
-          const lState = state.episodes[ep.id].lessons[idx];
+        ep.lessons.forEach(l => {
+          const st = state.lessons[l.id];
+
+          let finalColHTML = '';
+          if (!epStats.allDone) {
+            finalColHTML = `<span class="text-[11px] text-slate-400 dark:text-slate-500">🔒 قفل تا تکمیل اپیزود</span>`;
+          } else if (st.finalReviewDone) {
+            finalColHTML = `<button type="button" data-open-final="${ep.id}" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500/20 dark:text-emerald-300">✓ تکمیل شده</button>`;
+          } else {
+            finalColHTML = `<button type="button" data-open-final="${ep.id}" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#ede4ff] text-[#5b3ec4] dark:bg-sky-500/20 dark:text-sky-300">⏱️ آماده مرور</button>`;
+          }
+
           rows.push(`
-            <tr class="hover:bg-slate-900/50 transition ${lState.read ? 'bg-emerald-500/[0.03]' : ''}">
-              <!-- ستون ۱: نام درس -->
-              <td class="py-3.5 px-4">
-                <button data-tbl-toggle="${ep.id}|${idx}" class="text-right flex items-center gap-2.5 group w-full">
-                  <span class="w-5 h-5 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold transition ${lState.read ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 border border-slate-700 text-slate-400 group-hover:border-emerald-500/60'}">
-                    ${lState.read ? '✓' : toPersianDigits(idx + 1)}
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition">
+              <td class="py-3 px-3">
+                <button type="button" data-open-lesson="${l.id}" class="text-right flex items-start gap-2.5 group w-full">
+                  <span class="mt-0.5 w-4 h-4 rounded-md shrink-0 flex items-center justify-center text-[10px] font-bold transition ${st.done ? 'bg-[#40916c] text-white dark:bg-emerald-500 dark:text-slate-950' : 'border border-slate-300 dark:border-slate-600 group-hover:border-[#40916c] dark:group-hover:border-emerald-400'}">
+                    ${st.done ? '✓' : ''}
                   </span>
-                  <span class="text-xs sm:text-sm font-medium leading-snug ${lState.read ? 'text-emerald-300 line-through decoration-emerald-500/60' : 'text-slate-200 group-hover:text-white'}">
-                    ${lName}
+                  <span class="leading-relaxed ${st.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100 font-semibold group-hover:text-[#40916c] dark:group-hover:text-emerald-300'}">
+                    ${escapeHTML(l.title)}
                   </span>
-                  ${lState.read ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0">خوانده شده</span>' : ''}
                 </button>
               </td>
-
-              <!-- ستون ۲: نام اپیزود -->
-              <td class="py-3.5 px-3">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-semibold">${ep.title}</span>
+              <td class="py-3 px-3">
+                <span class="inline-block px-2 py-1 rounded-lg text-[11px] font-bold bg-[#ede4ff] text-[#5b3ec4] dark:bg-slate-800 dark:text-slate-300">
+                  ${escapeHTML(ep.title)}
+                </span>
               </td>
-
-              <!-- ستون ۳: تاریخ خواندن درس -->
-              <td class="py-3.5 px-3">
-                <button data-tbl-study-date="${ep.id}|${idx}" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${lState.studyDate ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20' : 'bg-[#080d15] border-slate-800 text-slate-500 hover:text-slate-300'}">
-                  ${lState.studyDate ? formatJalaliPretty(lState.studyDate) : 'ثبت تاریخ...'}
+              <td class="py-3 px-3">
+                <button type="button" data-open-lesson="${l.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold surface-sub hover:border-[#40916c] dark:hover:border-emerald-400 transition ${st.studyDate ? 'text-slate-800 dark:text-white' : 'text-slate-400 dark:text-slate-500'}">
+                  ${st.studyDate ? `📅 ${escapeHTML(formatJalaliPretty(st.studyDate))}` : 'انتخاب تاریخ'}
                 </button>
               </td>
-
-              <!-- ستون ۴: تاریخ مرور فردا (خودکار) -->
-              <td class="py-3.5 px-3">
-                ${lState.nextDayReviewDate ? `
-                  <div class="flex flex-col gap-1.5">
-                    <span class="text-xs font-bold text-amber-300">${formatJalaliPretty(lState.nextDayReviewDate)}</span>
-                    <label class="inline-flex items-center gap-1.5 text-[11px] cursor-pointer select-none ${lState.nextDayReviewed ? 'text-emerald-400' : 'text-slate-400'}">
-                      <input type="checkbox" data-tbl-next-rev="${ep.id}|${idx}" ${lState.nextDayReviewed ? 'checked' : ''} class="w-3.5 h-3.5 rounded accent-emerald-500 cursor-pointer" />
-                      <span>${lState.nextDayReviewed ? 'مرور فردا انجام شد ✓' : 'تیک مرور فردا'}</span>
-                    </label>
-                  </div>
-                ` : '<span class="text-xs text-slate-600">پس از ثبت تاریخ خواندن</span>'}
+              <td class="py-3 px-3">
+                ${st.reviewDate ? `
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" data-table-review="${l.id}" ${st.reviewedTomorrow ? 'checked' : ''} class="w-4 h-4 accent-[#40916c] dark:accent-emerald-500 rounded cursor-pointer" />
+                    <span class="text-xs font-bold ${st.reviewedTomorrow ? 'line-through text-[#40916c] dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">
+                      ${escapeHTML(formatJalaliPretty(st.reviewDate))}
+                    </span>
+                  </label>
+                ` : '<span class="text-slate-400 dark:text-slate-600">—</span>'}
               </td>
-
-              <!-- ستون ۵: مرور نهایی -->
-              <td class="py-3.5 px-3">
-                ${!epStats.allRead ? `
-                  <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
-                    🔒 قفل تا تکمیل ۷ درس
-                  </span>
-                ` : `
-                  <div class="flex items-center gap-2">
-                    <button data-tbl-fr-timer="${ep.id}|${idx}" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition">
-                      ⏱ تایمر
-                    </button>
-                    <label class="inline-flex items-center gap-1.5 text-[11px] cursor-pointer select-none ${lState.finalReviewed ? 'text-emerald-400 font-bold' : 'text-slate-300'}">
-                      <input type="checkbox" data-tbl-fr-check="${ep.id}|${idx}" ${lState.finalReviewed ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
-                      <span>${lState.finalReviewed ? 'انجام شد' : 'تکمیل'}</span>
-                    </label>
-                  </div>
-                `}
+              <td class="py-3 px-3">
+                ${finalColHTML}
               </td>
             </tr>
           `);
@@ -1657,461 +1289,676 @@
       });
 
       tbody.innerHTML = rows.join('');
-
-      // رویدادهای جدول
-      tbody.querySelectorAll('[data-tbl-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId, idxStr] = btn.getAttribute('data-tbl-toggle').split('|');
-          handleLessonClick(epId, Number(idxStr));
-        });
-      });
-
-      tbody.querySelectorAll('[data-tbl-study-date]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId, idxStr] = btn.getAttribute('data-tbl-study-date').split('|');
-          const idx = Number(idxStr);
-          const lName = CURRICULUM.find(e => e.id === epId).lessons[idx];
-          openJalaliPicker({
-            title: 'تاریخ خواندن درس',
-            subtitle: lName,
-            initialDate: state.episodes[epId].lessons[idx].studyDate,
-            onConfirm: (dateStr) => {
-              const l = state.episodes[epId].lessons[idx];
-              l.studyDate = dateStr;
-              l.nextDayReviewDate = dateStr ? addDaysJalali(dateStr, 1) : '';
-              if (dateStr) l.read = true;
-              saveState();
-              renderAll();
-            }
-          });
-        });
-      });
-
-      tbody.querySelectorAll('[data-tbl-next-rev]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const [epId, idxStr] = chk.getAttribute('data-tbl-next-rev').split('|');
-          state.episodes[epId].lessons[Number(idxStr)].nextDayReviewed = chk.checked;
-          saveState();
-          renderAll();
-        });
-      });
-
-      tbody.querySelectorAll('[data-tbl-fr-check]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const [epId, idxStr] = chk.getAttribute('data-tbl-fr-check').split('|');
-          state.episodes[epId].lessons[Number(idxStr)].finalReviewed = chk.checked;
-          saveState();
-          renderAll();
-        });
-      });
-
-      tbody.querySelectorAll('[data-tbl-fr-timer]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [epId] = btn.getAttribute('data-tbl-fr-timer').split('|');
-          openFinalReviewModal(epId);
-        });
-      });
     }
 
-    function handleLessonClick(epId, idx) {
-      const l = state.episodes[epId].lessons[idx];
-      const lName = CURRICULUM.find(e => e.id === epId).lessons[idx];
+    function renderDailyRoutine() {
+      const today = getTodayJalaliStr();
+      const eng = state.englishByDate[today] || { vocab: false, reading: false };
 
-      if (!l.read) {
-        l.read = true;
-        saveState();
-        renderAll();
+      document.getElementById('chk-eng-vocab').checked = Boolean(eng.vocab);
+      document.getElementById('chk-eng-reading').checked = Boolean(eng.reading);
 
-        // باز کردن فوری مودال تاریخ خواندن درس
-        openJalaliPicker({
-          title: 'ثبت تاریخ خواندن درس',
-          subtitle: `آفرین! درس «${lName}» تیک خورد. تاریخ خواندن را تایید کن تا تاریخ مرور فردا خودکار ثبت شود:`,
-          initialDate: l.studyDate || getTodayJalali(),
-          onConfirm: (dateStr) => {
-            l.studyDate = dateStr;
-            l.nextDayReviewDate = dateStr ? addDaysJalali(dateStr, 1) : '';
-            saveState();
-            renderAll();
-            if (dateStr) {
-              showToast(`تاریخ مرور فردا خودکار روی ${formatJalaliPretty(l.nextDayReviewDate)} تنظیم شد.`, 'success');
-            }
-          }
-        });
+      const engStatus = document.getElementById('english-today-status');
+      if (eng.vocab && eng.reading) {
+        engStatus.textContent = 'تکمیل شد ✓';
+        engStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500/20 dark:text-emerald-300';
+      } else if (eng.vocab || eng.reading) {
+        engStatus.textContent = 'در حال انجام';
+        engStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#dbeeff] text-[#2c628a] dark:bg-sky-500/20 dark:text-sky-300';
       } else {
-        l.read = false;
-        saveState();
-        renderAll();
+        engStatus.textContent = 'در انتظار';
+        engStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#ede4ff] text-[#5b3ec4] dark:bg-slate-800 dark:text-slate-300';
+      }
+
+      // مارنات (MMPI)
+      const m = state.marnat;
+      const mmpiPct = Math.min(100, Math.round((m.mmpiCurrent / m.mmpiTotal) * 100));
+      document.getElementById('mmpi-stats-text').textContent =
+        `${toPersianDigits(m.mmpiCurrent)} از ${toPersianDigits(m.mmpiTotal)} صفحه (${toPersianDigits(mmpiPct)}٪)`;
+      document.getElementById('mmpi-progress-bar').style.width = `${mmpiPct}%`;
+      document.getElementById('chk-mmpi-review').checked = Boolean(m.mmpiReviewByDate[today]);
+
+      // رورشاخ (باز شدن خودکار با رسیدن MMPI به ۱۰۰٪)
+      const rorUnlocked = mmpiPct >= 100;
+      const rorBadge = document.getElementById('rorschach-badge');
+      const rorContent = document.getElementById('rorschach-content');
+
+      if (rorUnlocked) {
+        rorBadge.textContent = '🔓 فعال شد';
+        rorBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-[#d8f3dc] text-[#286649] dark:bg-emerald-500/20 dark:text-emerald-300';
+        rorContent.classList.remove('hidden');
+
+        const rorPct = Math.min(100, Math.round((m.rorschachCurrent / m.rorschachTotal) * 100));
+        document.getElementById('rorschach-stats-text').textContent =
+          `${toPersianDigits(m.rorschachCurrent)} از ${toPersianDigits(m.rorschachTotal)} صفحه (${toPersianDigits(rorPct)}٪)`;
+        document.getElementById('rorschach-progress-bar').style.width = `${rorPct}%`;
+        document.getElementById('chk-rorschach-review').checked = Boolean(m.rorschachReviewByDate[today]);
+      } else {
+        rorBadge.textContent = '🔒 قفل تا تکمیل MMPI';
+        rorBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400';
+        rorContent.classList.add('hidden');
       }
     }
 
-    function openFinalReviewModal(epId) {
-      const ep = CURRICULUM.find(e => e.id === epId);
-      const epState = state.episodes[epId];
-      document.getElementById('fr-modal-title').textContent = `مرور نهایی انتهای ${ep.title}`;
+    function renderFinalReviewModal() {
+      if (!modalFinalEpisodeId) return;
+      const ep = EPISODES_DEF.find(e => e.id === modalFinalEpisodeId);
+      if (!ep) return;
 
-      const list = document.getElementById('fr-modal-list');
-      list.innerHTML = ep.lessons.map((lName, idx) => {
-        const l = epState.lessons[idx];
-        const mins = l.finalReviewMinutes || 45;
+      document.getElementById('final-review-title').textContent = `مرور جامع انتهای ${ep.title}`;
+      const list = document.getElementById('final-review-list');
+
+      list.innerHTML = ep.lessons.map(l => {
+        const st = state.lessons[l.id];
+        const isThisRunning = timer.running && timer.mode === 'final' && timer.lessonId === l.id;
         return `
-          <div class="p-3.5 rounded-2xl bg-[#080d15] border ${l.finalReviewed ? 'border-emerald-500/40' : 'border-slate-800'} space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" data-fr-modal-chk="${epId}|${idx}" ${l.finalReviewed ? 'checked' : ''} class="w-4 h-4 mt-0.5 rounded accent-emerald-500 cursor-pointer" />
-                <span class="text-xs sm:text-sm font-bold ${l.finalReviewed ? 'text-emerald-300 line-through' : 'text-slate-100'}">${toPersianDigits(idx + 1)}. ${lName}</span>
-              </label>
-              <span class="text-[11px] font-bold text-cyan-400 shrink-0">${toPersianDigits(mins)} دقیقه</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div class="flex items-center gap-1.5">
-                ${[30, 45, 60].map(preset => `
-                  <button data-fr-preset="${epId}|${idx}|${preset}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${mins === preset ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">
-                    ${toPersianDigits(preset)} دقیقه
-                  </button>
-                `).join('')}
-              </div>
-              <button data-fr-start="${epId}|${idx}" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
-                شروع تایمر مرور ⏱
+          <div class="surface-sub rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+            <label class="flex items-start gap-2.5 flex-1 min-w-[200px] cursor-pointer select-none">
+              <input type="checkbox" data-final-chk="${l.id}" ${st.finalReviewDone ? 'checked' : ''} class="mt-1 w-4 h-4 accent-[#40916c] dark:accent-emerald-500 rounded cursor-pointer" />
+              <span class="text-xs sm:text-sm font-semibold ${st.finalReviewDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">
+                ${escapeHTML(l.title)}
+              </span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <select data-final-min="${l.id}" class="px-2 py-1.5 rounded-xl text-xs font-bold surface-card text-slate-700 dark:text-slate-200">
+                <option value="30" ${st.finalReviewMinutes === 30 ? 'selected' : ''}>۳۰ دقیقه</option>
+                <option value="45" ${st.finalReviewMinutes === 45 ? 'selected' : ''}>۴۵ دقیقه</option>
+                <option value="60" ${st.finalReviewMinutes === 60 ? 'selected' : ''}>۶۰ دقیقه</option>
+              </select>
+              <button type="button" data-final-timer="${l.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold ${
+                isThisRunning
+                  ? 'bg-[#ffe0eb] text-[#a33b62] dark:bg-rose-500/20 dark:text-rose-300'
+                  : 'bg-[#dbeeff] text-[#2c628a] dark:bg-sky-500/20 dark:text-sky-300'
+              }">
+                ${isThisRunning ? 'توقف' : 'شروع تایمر'}
               </button>
             </div>
           </div>
         `;
       }).join('');
-
-      list.querySelectorAll('[data-fr-modal-chk]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const [eId, idxStr] = chk.getAttribute('data-fr-modal-chk').split('|');
-          state.episodes[eId].lessons[Number(idxStr)].finalReviewed = chk.checked;
-          saveState();
-          renderAll();
-          openFinalReviewModal(eId);
-        });
-      });
-
-      list.querySelectorAll('[data-fr-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [eId, idxStr, pStr] = btn.getAttribute('data-fr-preset').split('|');
-          state.episodes[eId].lessons[Number(idxStr)].finalReviewMinutes = Number(pStr);
-          saveState();
-          openFinalReviewModal(eId);
-        });
-      });
-
-      list.querySelectorAll('[data-fr-start]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [eId, idxStr] = btn.getAttribute('data-fr-start').split('|');
-          const idx = Number(idxStr);
-          const mins = state.episodes[eId].lessons[idx].finalReviewMinutes || 45;
-          const lName = CURRICULUM.find(e => e.id === eId).lessons[idx];
-          document.getElementById('final-review-modal').classList.add('hidden');
-          startCountdown({
-            type: 'finalReview',
-            epId: eId,
-            lessonIdx: idx,
-            label: `مرور نهایی: ${lName}`,
-            minutes: mins
-          });
-        });
-      });
-
-      document.getElementById('final-review-modal').classList.remove('hidden');
     }
 
-    function renderEnglishCard() {
-      const today = getTodayJalali();
-      const eng = state.english;
-      document.getElementById('eng-vocab-check').checked = eng.vocabDate === today;
-      document.getElementById('eng-reading-check').checked = eng.readingDate === today;
-
-      const uniqueDates = Array.from(new Set(eng.completedDates || []));
-      document.getElementById('eng-streak-count').textContent = toPersianDigits(uniqueDates.length);
-
-      const doneToday = uniqueDates.includes(today);
-      const statusEl = document.getElementById('eng-today-status');
-      const logBtn = document.getElementById('eng-log-today');
-
-      if (doneToday) {
-        statusEl.innerHTML = `<span class="text-emerald-400 font-bold">امروز (${formatJalaliPretty(today)}) تکمیل شد ✓</span>`;
-        logBtn.textContent = 'تکمیل شده ✓';
-        logBtn.className = 'px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold transition';
-      } else {
-        statusEl.textContent = 'وضعیت امروز: هنوز ثبت نشده';
-        logBtn.textContent = 'ثبت تکمیل ۱ ساعت امروز ✓';
-        logBtn.className = 'px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition';
+    function renderAll() {
+      document.getElementById('today-jalali-badge').textContent = `امروز: ${formatJalaliPretty(getTodayJalaliStr())}`;
+      applyTheme();
+      renderTodayReviews();
+      renderEpisodes();
+      renderTable();
+      renderDailyRoutine();
+      if (!document.getElementById('modal-final-review').classList.contains('hidden')) {
+        renderFinalReviewModal();
       }
     }
 
-    function renderMarnatCard() {
-      const today = getTodayJalali();
-      const m = state.marnat;
-
-      // MMPI
-      const mmpiPct = Math.min(100, Math.round((m.mmpiCurrent / Math.max(1, m.mmpiTotal)) * 100));
-      document.getElementById('mmpi-stats-text').textContent = `${toPersianDigits(m.mmpiCurrent)} از ${toPersianDigits(m.mmpiTotal)} صفحه (${toPersianDigits(mmpiPct)}٪)`;
-      document.getElementById('mmpi-progress-bar').style.width = `${mmpiPct}%`;
-      document.getElementById('mmpi-yesterday-review').checked = m.mmpiYesterdayReviewedDate === today;
-
-      const mmpiDone = mmpiPct >= 100;
-      document.getElementById('mmpi-daily-controls').classList.toggle('hidden', mmpiDone);
-      document.getElementById('mmpi-completed-badge').classList.toggle('hidden', !mmpiDone);
-
-      // Rorschach
-      const rorPct = Math.min(100, Math.round((m.rorschachCurrent / Math.max(1, m.rorschachTotal)) * 100));
-      document.getElementById('rorschach-stats-text').textContent = `${toPersianDigits(m.rorschachCurrent)} از ${toPersianDigits(m.rorschachTotal)} صفحه (${toPersianDigits(rorPct)}٪)`;
-      document.getElementById('rorschach-progress-bar').style.width = `${rorPct}%`;
-      document.getElementById('rorschach-yesterday-review').checked = m.rorschachYesterdayReviewedDate === today;
-      document.getElementById('rorschach-lock-overlay').classList.toggle('hidden', mmpiDone);
+    /* =========================================================================
+       ۸. مدیریت تایمر سراسری (زبان ۶۰ دقیقه + مرور نهایی ۳۰ تا ۶۰ دقیقه)
+    ========================================================================= */
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${pad2(m)}:${pad2(s)}`;
     }
 
-    function updateSoundIcon() {
-      document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
-      document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
+    function updateTimerDisplays() {
+      const pill = document.getElementById('global-timer-pill');
+      const clock = document.getElementById('global-timer-clock');
+      const title = document.getElementById('global-timer-title');
+      const pauseBtn = document.getElementById('btn-global-pause');
+
+      if (timer.mode) {
+        pill.classList.remove('hidden');
+        title.textContent = timer.label;
+        clock.textContent = formatClock(timer.remainingSec);
+        pauseBtn.textContent = timer.running ? 'توقف' : 'ادامه';
+      } else {
+        pill.classList.add('hidden');
+      }
+
+      if (timer.mode === 'english') {
+        document.getElementById('eng-timer-display').textContent = formatClock(timer.remainingSec);
+        document.getElementById('btn-eng-start').textContent = timer.running ? 'توقف' : 'ادامه';
+      } else {
+        document.getElementById('eng-timer-display').textContent = '60:00';
+        document.getElementById('btn-eng-start').textContent = 'شروع تایمر';
+      }
+    }
+
+    function stopTimer() {
+      if (timer.intervalId) clearInterval(timer.intervalId);
+      timer.intervalId = null;
+      timer.running = false;
+      timer.mode = null;
+      timer.lessonId = null;
+      timer.remainingSec = 0;
+      updateTimerDisplays();
+      if (!document.getElementById('modal-final-review').classList.contains('hidden')) {
+        renderFinalReviewModal();
+      }
+    }
+
+    function startTimer(mode, seconds, label, lessonId = null) {
+      if (timer.intervalId) clearInterval(timer.intervalId);
+      timer.mode = mode;
+      timer.remainingSec = seconds;
+      timer.label = label;
+      timer.lessonId = lessonId;
+      timer.running = true;
+
+      timer.intervalId = setInterval(() => {
+        if (!timer.running) return;
+        timer.remainingSec--;
+        updateTimerDisplays();
+        if (timer.remainingSec <= 0) {
+          const finishedLabel = timer.label;
+          stopTimer();
+          playChime();
+          sendBrowserNotification('زمان تایمر به پایان رسید!', finishedLabel);
+          showToast(`⏰ زمان «${finishedLabel}» به پایان رسید! خسته نباشی!`);
+        }
+      }, 1000);
+
+      updateTimerDisplays();
+      if (!document.getElementById('modal-final-review').classList.contains('hidden')) {
+        renderFinalReviewModal();
+      }
+    }
+
+    function togglePauseTimer() {
+      if (!timer.mode) return;
+      timer.running = !timer.running;
+      updateTimerDisplays();
+      if (!document.getElementById('modal-final-review').classList.contains('hidden')) {
+        renderFinalReviewModal();
+      }
     }
 
     /* =========================================================================
-       ۹. اتصال رویدادهای ثابت صفحه
+       ۹. مودال‌ها و رویدادها (Event Listeners)
     ========================================================================= */
-    function bindGlobalEvents() {
-      // دکمه سوییچ تم لایت / دارک
-      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
-        state.theme = state.theme === 'light' ? 'dark' : 'light';
-        applyTheme(state.theme);
-        saveState();
-        showToast(state.theme === 'light' ? 'تم لایت پاستلی فعال شد 🌸' : 'تم دارک فعال شد 🌙', 'info');
-      });
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
 
-      // دکمه فعال‌سازی اعلان مرورگر
-      document.getElementById('btn-enable-notif').addEventListener('click', async () => {
-        if (!('Notification' in window)) {
-          showToast('مرورگر شما از اعلان‌ها پشتیبانی نمی‌کند.', 'warning');
-          return;
-        }
-        const perm = await Notification.requestPermission();
-        updateNotifButtonUI();
-        if (perm === 'granted') {
-          showToast('اعلان تایمر با موفقیت فعال شد! 🔔', 'success');
-          sendBrowserNotification('اعلان تایمر فعال شد', 'با پایان هر تایمر به شما خبر می‌دهیم.');
-        }
-      });
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
-      // دکمه صدا
-      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        updateSoundIcon();
-        saveState();
-        showToast(state.soundEnabled ? 'صدای تایمر وصل شد.' : 'صدای تایمر قطع شد.', 'info');
-      });
+    function populateLessonDateDropdowns(jDateStr) {
+      const p = parseJalaliStr(jDateStr) || parseJalaliStr(getTodayJalaliStr());
+      const monthSel = document.getElementById('sel-lesson-month');
+      const yearSel = document.getElementById('sel-lesson-year');
 
-      // تب‌های فیلتر جدول
-      document.querySelectorAll('.filter-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          activeTableFilter = tab.getAttribute('data-filter');
-          document.querySelectorAll('.filter-tab').forEach(t => {
-            const active = t.getAttribute('data-filter') === activeTableFilter;
-            t.className = active
-              ? 'filter-tab px-3 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950'
-              : 'filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
-          });
-          renderStudyTable();
+      if (monthSel.options.length === 0) {
+        monthSel.innerHTML = JALALI_MONTHS.map((m, idx) => `<option value="${idx + 1}">${m}</option>`).join('');
+      }
+
+      yearSel.value = String(p.jy === 1406 ? 1406 : 1405);
+      monthSel.value = String(p.jm);
+      syncLessonDayOptions(p.jd);
+    }
+
+    function syncLessonDayOptions(preferredDay) {
+      const jy = Number(document.getElementById('sel-lesson-year').value) || 1405;
+      const jm = Number(document.getElementById('sel-lesson-month').value) || 1;
+      const daySel = document.getElementById('sel-lesson-day');
+      const currentDay = preferredDay || Number(daySel.value) || 1;
+      const maxD = getJalaliMonthDays(jy, jm);
+      const safeDay = Math.min(currentDay, maxD);
+
+      let html = '';
+      for (let d = 1; d <= maxD; d++) {
+        html += `<option value="${d}">${toPersianDigits(d)}</option>`;
+      }
+      daySel.innerHTML = html;
+      daySel.value = String(safeDay);
+    }
+
+    function getSelectedLessonDateStr() {
+      const jy = Number(document.getElementById('sel-lesson-year').value) || 1405;
+      const jm = Number(document.getElementById('sel-lesson-month').value) || 1;
+      const jd = Number(document.getElementById('sel-lesson-day').value) || 1;
+      return formatJalaliObj({ jy, jm, jd });
+    }
+
+    function openLessonDateModal(lessonId) {
+      modalLessonId = lessonId;
+      let lessonTitle = '';
+      EPISODES_DEF.forEach(ep => {
+        ep.lessons.forEach(l => {
+          if (l.id === lessonId) lessonTitle = `${ep.title} — ${l.title}`;
         });
       });
 
-      // رویدادهای مودال تاریخ شمسی
-      document.getElementById('jp-year').addEventListener('change', () => {
-        populateJalaliDays(Number(document.getElementById('jp-year').value), Number(document.getElementById('jp-month').value), Number(document.getElementById('jp-day').value));
+      const st = state.lessons[lessonId];
+      document.getElementById('modal-lesson-title').textContent = lessonTitle;
+      populateLessonDateDropdowns(st.studyDate || getTodayJalaliStr());
+
+      const uncheckBtn = document.getElementById('btn-lesson-uncheck');
+      uncheckBtn.classList.toggle('hidden', !st.done);
+
+      updateModalTomorrowPreview();
+      openModal('modal-lesson-date');
+    }
+
+    function updateModalTomorrowPreview() {
+      const val = getSelectedLessonDateStr();
+      const preview = document.getElementById('modal-lesson-tomorrow-preview');
+      const nextDay = addJalaliDays(val, 1);
+      preview.textContent = nextDay
+        ? `تاریخ مرور فردا (خودکار): ${formatJalaliPretty(nextDay)} (${toPersianDigits(nextDay)})`
+        : '';
+    }
+
+    function updateBackupSummary() {
+      let doneCount = 0;
+      Object.values(state.lessons).forEach(l => { if (l.done) doneCount++; });
+      const m = state.marnat;
+      const mmpiPct = Math.round((m.mmpiCurrent / m.mmpiTotal) * 100);
+      document.getElementById('backup-summary').innerHTML = `
+        <div><strong>درس‌های خوانده‌شده:</strong> ${toPersianDigits(doneCount)} از ۲۱ درس</div>
+        <div><strong>پیشرفت MMPI:</strong> ${toPersianDigits(m.mmpiCurrent)} از ${toPersianDigits(m.mmpiTotal)} صفحه (${toPersianDigits(mmpiPct)}٪)</div>
+        <div><strong>آخرین بکاپ:</strong> ${state.lastBackupAt ? escapeHTML(state.lastBackupAt) : 'هنوز گرفته نشده'}</div>
+      `;
+    }
+
+    function bindEvents() {
+      // بستن مودال‌ها با دکمه ضربدر یا کلیک بیرون
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
       });
-      document.getElementById('jp-month').addEventListener('change', () => {
-        populateJalaliDays(Number(document.getElementById('jp-year').value), Number(document.getElementById('jp-month').value), Number(document.getElementById('jp-day').value));
-      });
-      document.getElementById('jp-today-btn').addEventListener('click', () => {
-        const t = parseJalaliISO(getTodayJalali());
-        document.getElementById('jp-year').value = t.jy;
-        document.getElementById('jp-month').value = t.jm;
-        populateJalaliDays(t.jy, t.jm, t.jd);
-      });
-      document.getElementById('jp-confirm-btn').addEventListener('click', () => {
-        const jy = Number(document.getElementById('jp-year').value);
-        const jm = Number(document.getElementById('jp-month').value);
-        const jd = Number(document.getElementById('jp-day').value);
-        document.getElementById('jalali-modal').classList.add('hidden');
-        if (jalaliPickerCallback) jalaliPickerCallback(formatJalaliISO(jy, jm, jd));
-      });
-      document.getElementById('jp-clear-btn').addEventListener('click', () => {
-        document.getElementById('jalali-modal').classList.add('hidden');
-        if (jalaliPickerCallback) jalaliPickerCallback('');
-      });
-      document.getElementById('jalali-modal-close').addEventListener('click', () => {
-        document.getElementById('jalali-modal').classList.add('hidden');
+      ['modal-lesson-date', 'modal-final-review', 'modal-marnat-settings', 'modal-backup', 'modal-pwa'].forEach(mid => {
+        document.getElementById(mid).addEventListener('click', e => {
+          if (e.target.id === mid) closeModal(mid);
+        });
       });
 
-      // بستن مودال مرور نهایی
-      document.getElementById('fr-modal-close').addEventListener('click', () => {
-        document.getElementById('final-review-modal').classList.add('hidden');
-      });
-
-      // کنترل‌های نوار تایمر شناور
-      document.getElementById('sticky-timer-toggle').addEventListener('click', togglePauseCountdown);
-      document.getElementById('sticky-timer-stop').addEventListener('click', () => stopCountdown(true));
-
-      // تایمر و چک‌لیست زبان انگلیسی
-      document.getElementById('eng-vocab-check').addEventListener('change', (e) => {
-        state.english.vocabDate = e.target.checked ? getTodayJalali() : '';
+      // تغییر تم
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
+        applyTheme();
       });
-      document.getElementById('eng-reading-check').addEventListener('change', (e) => {
-        state.english.readingDate = e.target.checked ? getTodayJalali() : '';
-        saveState();
+
+      // درخواست مجوز نوتیفیکیشن
+      document.getElementById('btn-notif-toggle').addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+          showToast('مرورگر شما از اعلان پشتیبانی نمی‌کند (صدای زنگ فعال است).', 'error');
+          return;
+        }
+        try {
+          const perm = await Notification.requestPermission();
+          updateNotifUI();
+          if (perm === 'granted') {
+            showToast('اعلان تایمر با موفقیت فعال شد! 🔔');
+          } else {
+            showToast('اجازه اعلان داده نشد؛ صدای زنگ تایمر همچنان فعال است.', 'error');
+          }
+        } catch (e) {
+          showToast('خطا در فعال‌سازی اعلان مرورگر.', 'error');
+        }
       });
-      document.getElementById('eng-timer-start').addEventListener('click', () => {
-        startCountdown({ type: 'english', label: 'مطالعه زبان انگلیسی (۱ ساعت)', minutes: 60 });
+
+      // باز کردن مودال بکاپ و نصب روی گوشی
+      document.getElementById('btn-open-backup').addEventListener('click', () => {
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        updateBackupSummary();
+        openModal('modal-backup');
       });
-      document.getElementById('eng-timer-pause').addEventListener('click', togglePauseCountdown);
-      document.getElementById('eng-timer-reset').addEventListener('click', () => stopCountdown(true));
-      document.getElementById('eng-log-today').addEventListener('click', () => {
-        const today = getTodayJalali();
-        if (!state.english.completedDates.includes(today)) {
-          state.english.completedDates.push(today);
+      document.getElementById('btn-open-pwa').addEventListener('click', () => openModal('modal-pwa'));
+
+      // دانلود بکاپ JSON
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        try {
+          state.lastBackupAt = formatJalaliPretty(getTodayJalaliStr());
           saveState();
-          renderEnglishCard();
-          showToast('یک ساعت زبان امروز با موفقیت ثبت شد! 🔥', 'success');
+          updateBackupSummary();
+
+          const payload = {
+            app: 'moh-tracker',
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            data: state
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const d = new Date();
+          a.href = url;
+          a.download = `moh-tracker-backup-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('فایل بکاپ JSON با موفقیت دانلود شد! 💾');
+        } catch (e) {
+          showToast('خطا در ساخت فایل بکاپ.', 'error');
         }
       });
 
-      // رویدادهای کتاب مارنات (MMPI و رورشاخ)
-      document.getElementById('mmpi-yesterday-review').addEventListener('change', (e) => {
-        state.marnat.mmpiYesterdayReviewedDate = e.target.checked ? getTodayJalali() : '';
-        saveState();
-      });
-      document.getElementById('mmpi-add-5').addEventListener('click', () => {
-        const today = getTodayJalali();
-        if (state.marnat.mmpiYesterdayReviewedDate !== today && state.marnat.mmpiCurrent > 0) {
-          showToast('ابتدا تیک «مرور ۵ صفحه دیروز انجام شد» را بزنید!', 'warning');
-          return;
-        }
-        const prev = state.marnat.mmpiCurrent;
-        state.marnat.mmpiCurrent = Math.min(state.marnat.mmpiTotal, state.marnat.mmpiCurrent + 5);
-        saveState();
-        renderMarnatCard();
-        if (prev < state.marnat.mmpiTotal && state.marnat.mmpiCurrent >= state.marnat.mmpiTotal) {
-          playChime();
-          showToast('تبریک! بخش MMPI به ۱۰۰٪ رسید و تست رورشاخ باز شد! 🎉', 'success');
-        } else {
-          showToast('۵ صفحه جدید MMPI ثبت شد. آفرین!', 'success');
-        }
-      });
-
-      document.getElementById('rorschach-yesterday-review').addEventListener('change', (e) => {
-        state.marnat.rorschachYesterdayReviewedDate = e.target.checked ? getTodayJalali() : '';
-        saveState();
-      });
-      document.getElementById('rorschach-add-5').addEventListener('click', () => {
-        const today = getTodayJalali();
-        if (state.marnat.rorschachYesterdayReviewedDate !== today && state.marnat.rorschachCurrent > 0) {
-          showToast('ابتدا تیک «مرور ۵ صفحه دیروز انجام شد» را بزنید!', 'warning');
-          return;
-        }
-        state.marnat.rorschachCurrent = Math.min(state.marnat.rorschachTotal, state.marnat.rorschachCurrent + 5);
-        saveState();
-        renderMarnatCard();
-        showToast('۵ صفحه جدید تست رورشاخ ثبت شد! 👏', 'success');
-      });
-
-      // مودال تنظیمات صفحات مارنات
-      document.getElementById('btn-marnat-settings').addEventListener('click', () => {
-        document.getElementById('input-mmpi-total').value = state.marnat.mmpiTotal;
-        document.getElementById('input-mmpi-current').value = state.marnat.mmpiCurrent;
-        document.getElementById('input-rorschach-total').value = state.marnat.rorschachTotal;
-        document.getElementById('input-rorschach-current').value = state.marnat.rorschachCurrent;
-        document.getElementById('marnat-settings-modal').classList.remove('hidden');
-      });
-      document.getElementById('marnat-settings-close').addEventListener('click', () => {
-        document.getElementById('marnat-settings-modal').classList.add('hidden');
-      });
-      document.getElementById('marnat-settings-save').addEventListener('click', () => {
-        const mt = Math.max(1, Number(document.getElementById('input-mmpi-total').value) || 120);
-        const mc = Math.min(mt, Math.max(0, Number(document.getElementById('input-mmpi-current').value) || 0));
-        const rt = Math.max(1, Number(document.getElementById('input-rorschach-total').value) || 100);
-        const rc = Math.min(rt, Math.max(0, Number(document.getElementById('input-rorschach-current').value) || 0));
-        state.marnat.mmpiTotal = mt;
-        state.marnat.mmpiCurrent = mc;
-        state.marnat.rorschachTotal = rt;
-        state.marnat.rorschachCurrent = rc;
-        saveState();
-        renderMarnatCard();
-        document.getElementById('marnat-settings-modal').classList.add('hidden');
-        showToast('تنظیمات صفحات مارنات ذخیره شد.', 'success');
-      });
-
-      // مودال تنظیمات و پشتیبان‌گیری JSON
-      document.getElementById('btn-open-settings').addEventListener('click', () => {
-        document.getElementById('app-settings-modal').classList.remove('hidden');
-      });
-      document.getElementById('app-settings-close').addEventListener('click', () => {
-        document.getElementById('app-settings-modal').classList.add('hidden');
-      });
-      document.getElementById('btn-test-sound').addEventListener('click', () => {
-        playChime();
-        showToast('صدای اعلان تایمر پخش شد 🔔', 'info');
-      });
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `moh-tracker-backup-${getTodayJalali().replace(/\//g, '-')}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('فایل پشتیبان دانلود شد.', 'success');
-      });
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
+      // بازیابی از فایل JSON
+      document.getElementById('input-restore-json').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            state = mergeState(createDefaultState(), parsed);
+            const parsed = JSON.parse(String(reader.result || ''));
+            const candidate = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+            if (!candidate || typeof candidate !== 'object' || !candidate.lessons) {
+              throw new Error('Invalid format');
+            }
+            state = mergeValidState(candidate);
             saveState();
             renderAll();
-            document.getElementById('app-settings-modal').classList.add('hidden');
-            showToast('اطلاعات با موفقیت بازیابی شد! ✓', 'success');
-          } catch {
-            showToast('فایل انتخاب‌شده معتبر نیست.', 'warning');
+            updateBackupSummary();
+            closeModal('modal-backup');
+            showToast('اطلاعات با موفقیت از فایل JSON بازیابی شد! ✅');
+          } catch (err) {
+            showToast('فایل انتخاب‌شده معتبر نیست یا خراب است.', 'error');
           }
         };
         reader.readAsText(file);
       });
 
-      // تایید مودال پایان تایمر
-      document.getElementById('timer-done-confirm').addEventListener('click', () => {
-        document.getElementById('timer-done-modal').classList.add('hidden');
-        if (pendingTimerCompletion) {
-          if (pendingTimerCompletion.type === 'english') {
-            const today = getTodayJalali();
-            if (!state.english.completedDates.includes(today)) {
-              state.english.completedDates.push(today);
-            }
-          } else if (pendingTimerCompletion.type === 'finalReview') {
-            const { epId, lessonIdx } = pendingTimerCompletion;
-            if (epId && lessonIdx !== null) {
-              state.episodes[epId].lessons[lessonIdx].finalReviewed = true;
-            }
+      // بازنشانی کامل داده‌ها (با کادر تأیید داخلی)
+      document.getElementById('btn-ask-reset').addEventListener('click', () => {
+        document.getElementById('reset-confirm-box').classList.remove('hidden');
+      });
+      document.getElementById('btn-reset-confirm-no').addEventListener('click', () => {
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+      });
+      document.getElementById('btn-reset-confirm-yes').addEventListener('click', () => {
+        stopTimer();
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        updateBackupSummary();
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        closeModal('modal-backup');
+        showToast('تمام داده‌ها بازنشانی شدند.');
+      });
+
+      // بستن بنر مرورگرهای داخلی
+      document.getElementById('btn-close-inapp').addEventListener('click', () => {
+        document.getElementById('inapp-banner').classList.add('hidden');
+      });
+
+      // نصب مستقیم PWA در صورت پشتیبانی مرورگر
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById('btn-pwa-native-install').classList.remove('hidden');
+      });
+      document.getElementById('btn-pwa-native-install').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('btn-pwa-native-install').classList.add('hidden');
+      });
+
+      // مودال ثبت تاریخ درس (لیست کشویی)
+      document.getElementById('sel-lesson-year').addEventListener('change', () => {
+        syncLessonDayOptions();
+        updateModalTomorrowPreview();
+      });
+      document.getElementById('sel-lesson-month').addEventListener('change', () => {
+        syncLessonDayOptions();
+        updateModalTomorrowPreview();
+      });
+      document.getElementById('sel-lesson-day').addEventListener('change', updateModalTomorrowPreview);
+
+      document.getElementById('btn-lesson-date-today').addEventListener('click', () => {
+        populateLessonDateDropdowns(getTodayJalaliStr());
+        updateModalTomorrowPreview();
+      });
+      document.getElementById('btn-lesson-save').addEventListener('click', () => {
+        if (!modalLessonId) return;
+        const formatted = getSelectedLessonDateStr();
+        const st = state.lessons[modalLessonId];
+        st.done = true;
+        st.studyDate = formatted;
+        st.reviewDate = addJalaliDays(formatted, 1);
+        saveState();
+        closeModal('modal-lesson-date');
+        renderAll();
+        showToast('درس ثبت شد و تاریخ مرور فردا خودکار تنظیم گردید! ✨');
+      });
+      document.getElementById('btn-lesson-uncheck').addEventListener('click', () => {
+        if (!modalLessonId) return;
+        const st = state.lessons[modalLessonId];
+        st.done = false;
+        st.studyDate = '';
+        st.reviewDate = '';
+        st.reviewedTomorrow = false;
+        saveState();
+        closeModal('modal-lesson-date');
+        renderAll();
+        showToast('تیک درس برداشته شد.');
+      });
+
+      // فیلترهای جدول
+      document.getElementById('table-filter-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        renderTable();
+      });
+
+      // رویدادهای پویا (Event Delegation روی کل main و مودال مرور نهایی)
+      document.addEventListener('click', e => {
+        // تیک مرور امروز از بنر بالا
+        const revBtn = e.target.closest('[data-mark-reviewed]');
+        if (revBtn) {
+          const lid = revBtn.getAttribute('data-mark-reviewed');
+          if (state.lessons[lid]) {
+            state.lessons[lid].reviewedTomorrow = true;
+            saveState();
+            renderAll();
+            showToast('مرور ۲۴ ساعته ثبت شد! آفرین 👏');
           }
-          pendingTimerCompletion = null;
+          return;
+        }
+
+        // کلیک روی نام درس (در کارت اپیزود یا جدول)
+        const lessonBtn = e.target.closest('[data-open-lesson]');
+        if (lessonBtn) {
+          openLessonDateModal(lessonBtn.getAttribute('data-open-lesson'));
+          return;
+        }
+
+        // دکمه «امروز» برای تاریخ شروع/پایان اپیزود
+        const epTodayBtn = e.target.closest('[data-ep-today]');
+        if (epTodayBtn) {
+          const epId = epTodayBtn.getAttribute('data-ep-today');
+          const field = epTodayBtn.getAttribute('data-ep-field');
+          state.episodes[epId][field] = getTodayJalaliStr();
+          saveState();
+          renderEpisodes();
+          return;
+        }
+
+        // باز کردن پنل مرور انتهای اپیزود
+        const finalBtn = e.target.closest('[data-open-final]');
+        if (finalBtn && !finalBtn.disabled) {
+          modalFinalEpisodeId = Number(finalBtn.getAttribute('data-open-final'));
+          renderFinalReviewModal();
+          openModal('modal-final-review');
+          return;
+        }
+
+        // دکمه تایمر هر درس در مرور انتهای اپیزود
+        const finalTimerBtn = e.target.closest('[data-final-timer]');
+        if (finalTimerBtn) {
+          const lid = finalTimerBtn.getAttribute('data-final-timer');
+          if (timer.mode === 'final' && timer.lessonId === lid) {
+            togglePauseTimer();
+          } else {
+            const mins = state.lessons[lid].finalReviewMinutes || 45;
+            let title = 'مرور نهایی درس';
+            EPISODES_DEF.forEach(ep => ep.lessons.forEach(l => { if (l.id === lid) title = l.title; }));
+            startTimer('final', mins * 60, `مرور نهایی: ${title}`, lid);
+          }
+        }
+      });
+
+      document.addEventListener('change', e => {
+        // تغییر تاریخ شروع/پایان اپیزود از طریق لیست کشویی
+        if (e.target.matches('[data-ep-sel]')) {
+          const epId = e.target.getAttribute('data-ep-sel');
+          const field = e.target.getAttribute('data-ep-field');
+          const parent = e.target.parentElement;
+          const dVal = Number(parent.querySelector('[data-part="day"]').value);
+          const mVal = Number(parent.querySelector('[data-part="month"]').value);
+          const yVal = Number(parent.querySelector('[data-part="year"]').value);
+
+          if (!dVal && !mVal && !yVal) {
+            state.episodes[epId][field] = '';
+          } else {
+            const todayObj = parseJalaliStr(getTodayJalaliStr());
+            const jy = yVal || todayObj.jy;
+            const jm = mVal || todayObj.jm;
+            const maxD = getJalaliMonthDays(jy, jm);
+            const jd = Math.min(dVal || todayObj.jd, maxD);
+            state.episodes[epId][field] = formatJalaliObj({ jy, jm, jd });
+          }
+          saveState();
+          renderEpisodes();
+          return;
+        }
+
+        // چک‌باکس مرور فردا در جدول
+        if (e.target.matches('[data-table-review]')) {
+          const lid = e.target.getAttribute('data-table-review');
+          state.lessons[lid].reviewedTomorrow = e.target.checked;
           saveState();
           renderAll();
+          return;
         }
+
+        // چک‌باکس و انتخاب زمان در مرور انتهای اپیزود
+        if (e.target.matches('[data-final-chk]')) {
+          const lid = e.target.getAttribute('data-final-chk');
+          state.lessons[lid].finalReviewDone = e.target.checked;
+          saveState();
+          renderAll();
+          return;
+        }
+        if (e.target.matches('[data-final-min]')) {
+          const lid = e.target.getAttribute('data-final-min');
+          state.lessons[lid].finalReviewMinutes = Number(e.target.value) || 45;
+          saveState();
+        }
+      });
+
+      // روتین زبان انگلیسی
+      const handleEnglishCheck = () => {
+        const today = getTodayJalaliStr();
+        state.englishByDate[today] = {
+          vocab: document.getElementById('chk-eng-vocab').checked,
+          reading: document.getElementById('chk-eng-reading').checked
+        };
+        saveState();
+        renderDailyRoutine();
+      };
+      document.getElementById('chk-eng-vocab').addEventListener('change', handleEnglishCheck);
+      document.getElementById('chk-eng-reading').addEventListener('change', handleEnglishCheck);
+
+      document.getElementById('btn-eng-start').addEventListener('click', () => {
+        if (timer.mode === 'english') {
+          togglePauseTimer();
+        } else {
+          startTimer('english', 60 * 60, 'مطالعه زبان انگلیسی (۱ ساعت)');
+        }
+      });
+      document.getElementById('btn-eng-reset').addEventListener('click', () => {
+        if (timer.mode === 'english') stopTimer();
+        document.getElementById('eng-timer-display').textContent = '60:00';
+      });
+
+      // کنترل نوار شناور تایمر
+      document.getElementById('btn-global-pause').addEventListener('click', togglePauseTimer);
+      document.getElementById('btn-global-stop').addEventListener('click', stopTimer);
+
+      // روتین کتاب مارنات (MMPI و رورشاخ)
+      document.getElementById('chk-mmpi-review').addEventListener('change', e => {
+        state.marnat.mmpiReviewByDate[getTodayJalaliStr()] = e.target.checked;
+        saveState();
+      });
+      document.getElementById('btn-mmpi-add5').addEventListener('click', () => {
+        const today = getTodayJalaliStr();
+        if (!state.marnat.mmpiReviewByDate[today]) {
+          showToast('ابتدا تیک «مرور ۵ صفحه دیروز» را بزنید تا مرور فراموش نشود!', 'error');
+          return;
+        }
+        const wasDone = state.marnat.mmpiCurrent >= state.marnat.mmpiTotal;
+        state.marnat.mmpiCurrent = Math.min(state.marnat.mmpiTotal, state.marnat.mmpiCurrent + 5);
+        saveState();
+        renderDailyRoutine();
+        if (!wasDone && state.marnat.mmpiCurrent >= state.marnat.mmpiTotal) {
+          showToast('🎉 تبریک! بخش MMPI کامل شد و تست رورشاخ باز شد!');
+        } else {
+          showToast('۵ صفحه جدید MMPI ثبت شد! 📘');
+        }
+      });
+
+      document.getElementById('chk-rorschach-review').addEventListener('change', e => {
+        state.marnat.rorschachReviewByDate[getTodayJalaliStr()] = e.target.checked;
+        saveState();
+      });
+      document.getElementById('btn-rorschach-add5').addEventListener('click', () => {
+        const today = getTodayJalaliStr();
+        if (!state.marnat.rorschachReviewByDate[today]) {
+          showToast('ابتدا تیک «مرور ۵ صفحه دیروز» رورشاخ را بزنید!', 'error');
+          return;
+        }
+        state.marnat.rorschachCurrent = Math.min(state.marnat.rorschachTotal, state.marnat.rorschachCurrent + 5);
+        saveState();
+        renderDailyRoutine();
+        showToast('۵ صفحه جدید رورشاخ ثبت شد! ✨');
+      });
+
+      // تنظیمات صفحات مارنات
+      document.getElementById('btn-open-marnat-settings').addEventListener('click', () => {
+        document.getElementById('inp-mmpi-total').value = state.marnat.mmpiTotal;
+        document.getElementById('inp-mmpi-current').value = state.marnat.mmpiCurrent;
+        document.getElementById('inp-ror-total').value = state.marnat.rorschachTotal;
+        document.getElementById('inp-ror-current').value = state.marnat.rorschachCurrent;
+        openModal('modal-marnat-settings');
+      });
+      document.getElementById('btn-save-marnat-settings').addEventListener('click', () => {
+        const mTot = Math.max(5, Math.min(1000, Number(document.getElementById('inp-mmpi-total').value) || 120));
+        const mCur = Math.max(0, Math.min(mTot, Number(document.getElementById('inp-mmpi-current').value) || 0));
+        const rTot = Math.max(5, Math.min(1000, Number(document.getElementById('inp-ror-total').value) || 100));
+        const rCur = Math.max(0, Math.min(rTot, Number(document.getElementById('inp-ror-current').value) || 0));
+
+        state.marnat.mmpiTotal = mTot;
+        state.marnat.mmpiCurrent = mCur;
+        state.marnat.rorschachTotal = rTot;
+        state.marnat.rorschachCurrent = rCur;
+        saveState();
+        closeModal('modal-marnat-settings');
+        renderDailyRoutine();
+        showToast('تنظیمات صفحات مارنات ذخیره شد.');
       });
     }
 
-    // اجرای اولیه پس از بارگذاری صفحه
-    window.addEventListener('load', () => {
-      loadLocalState();
-      applyTheme(state.theme || 'dark');
-      bindGlobalEvents();
-      updateNotifButtonUI();
+    /* =========================================================================
+       ۱۰. راه‌اندازی اولیه
+    ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      bindEvents();
+      updateNotifUI();
+      generateAppleTouchIcon();
       renderAll();
-      initCloudStorage();
+
+      // نمایش بنر هشدار در صورت باز شدن داخل تلگرام، واتساپ یا اینستاگرام
+      const ua = navigator.userAgent || '';
+      if (/Telegram|Instagram|WhatsApp|FBAN|FBAV|Line/i.test(ua)) {
+        document.getElementById('inapp-banner').classList.remove('hidden');
+      }
     });
   </script>
 </body>
